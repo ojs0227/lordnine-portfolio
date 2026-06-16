@@ -568,7 +568,7 @@ flowchart LR
         <tr><td>상세 팝업</td><td>선택 어빌리티의 효과와 성장 상태 확인</td><td>등급, 레벨, 효과, 승급 버튼</td><td>선택 카드와 팝업 데이터 일치</td></tr>
         <tr><td>HUD 슬롯</td><td>장착된 Active 어빌리티 중 전투 사용 대상 표시</td><td>우측 하단 스킬 클러스터</td><td>쿨타임, 잠금, 자동 사용, 단축키 동기화</td></tr>
       </table>
-      <div class="note">중앙 보드는 평면 슬롯 나열이 아니라 <b>직업 태그별 행(行) 구조</b>다. 각 행 = 직업 태그 1개(예: 보조 / 정찰 / 활력)이며, 한 행에 <b>Active 슬롯 1 + Passive 슬롯 1</b>이 묶인다(좌=Active, 우=Passive. 예: 보조 행 = A 신중한 공격 72/80 + P 어둠의 무기 90/90). 잠금 태그행은 "개방" 버튼으로 해금한다.</div>
+      <div class="note">중앙 보드는 평면 슬롯 나열이 아니라 <b>직업 태그별 행(行) 구조</b>다. 각 행 = 직업 태그 1개(예: 보조 / 정찰 / 활력)이며, 한 행에 <b>Active 슬롯 1 + Passive 슬롯 1</b>이 묶인다(좌=Active, 우=Passive. 예: 보조 행 = A 신중한 공격 72/80 + P 어둠의 무기 90/90). 잠금 슬롯은 7·8번째 어빌리티 슬롯으로, 해당 업적 완료 후 개방권 아이템을 사용하면 "개방" 버튼으로 열린다.</div>
       <div class="viz"><div class="viz-board">
         <div class="viz-brow"><div class="viz-slot"><b>A</b>신중한 공격<br>72/80</div><div class="viz-bmid"><div class="tn">보조</div><div class="as">Active + Passive</div></div><div class="viz-slot"><b>P</b>어둠의 무기<br>90/90</div></div>
         <div class="viz-brow"><div class="viz-slot"><b>A</b>날카로운 무기<br>87/90</div><div class="viz-bmid"><div class="tn">정찰</div><div class="as">Active + Passive</div></div><div class="viz-slot"><b>P</b>전투 집중<br>90/90</div></div>
@@ -606,7 +606,9 @@ flowchart LR
         <tr><td>어빌리티 장착</td><td>해당 어빌리티 보유, 슬롯 사용 가능, 전투 중 아님</td><td>장착 차단 및 사유 토스트</td><td>카드 비활성, 슬롯 잠금, 버튼 비활성</td></tr>
         <tr><td>Active HUD 표시</td><td>장착된 어빌리티가 Active 타입</td><td>HUD에 표시하지 않음</td><td>스킬 아이콘, 쿨타임, 단축키</td></tr>
         <tr><td>승급</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨, 승급 재료, 골드 충족</td><td>승급 버튼 비활성 및 부족 조건 강조</td><td>승급 모달 하단 체크리스트</td></tr>
-        <tr><td>각성</td><td>승급 라인의 최종 단계 조건 충족</td><td>각성 탭 잠금 또는 조건 부족 표시</td><td>승급 모달 최종 탭</td></tr>
+        <tr><td>각성</td><td>어빌리티 레벨 140 달성 + 해당 태그 종합 레벨 450 (각성 1~5 단계)</td><td>각성 탭 잠금 또는 조건 부족 표시</td><td>승급 모달 최종 탭</td></tr>
+        <tr><td>7번째 어빌리티 슬롯 개방</td><td>업적 [어빌리티 전문가] 완료 후, 개방권 아이템 사용</td><td>업적 미완료 시 슬롯 잠금</td><td>슬롯 위 '개방' 버튼</td></tr>
+        <tr><td>8번째 어빌리티 슬롯 개방</td><td>업적 [전문화 선발대] 완료 후, 8번째 어빌리티 개방권 아이템 사용</td><td>업적 미완료 시 슬롯 잠금</td><td>슬롯 위 '개방' 버튼</td></tr>
         <tr><td>프리셋 적용</td><td>프리셋 내 어빌리티를 현재도 보유하고 슬롯 조건 충족</td><td>유효하지 않은 슬롯만 제외하거나 전체 적용 차단</td><td>프리셋 오류 팝업</td></tr>
       </table>
     </section>
@@ -680,7 +682,7 @@ flowchart TD
         <tr><td>AB-003</td><td>장착된 어빌리티 클릭</td><td>해당 어빌리티 상세 팝업 표시 및 해제 버튼 노출</td><td>상세 효과와 Active/Passive 정보 확인</td><td>사용자 제공 이미지와 같은 우측 상세 레이어 확인</td></tr>
         <tr><td>AB-004</td><td>Active 어빌리티 장착</td><td>전투 HUD 사용 슬롯 후보로 등록</td><td>우측 하단 스킬처럼 아이콘 표시</td><td>쿨타임/단축키/잠금 상태 동기화</td></tr>
         <tr><td>AB-005</td><td>Passive 어빌리티 장착</td><td>효과는 적용하되 HUD 사용 슬롯에는 배치하지 않음</td><td>직업/스탯/태그 정보 반영</td><td>HUD에 잘못 표시되지 않는지 확인</td></tr>
-        <tr><td>AB-006</td><td>Active 어빌리티 사용</td><td>스킬 효과, 쿨타임, 동일 태그 성장 판정 처리</td><td>전투 로그/쿨타임/성장 결과 표시</td><td>기본 공격 변형 스킬의 쿨타임 공유</td></tr>
+        <tr><td>AB-006</td><td>Active 어빌리티 사용</td><td>스킬 효과, 쿨타임, 사용 어빌리티 EXP 누적 처리</td><td>전투 로그/쿨타임/성장 결과 표시</td><td>기본 공격 변형 스킬의 쿨타임 공유</td></tr>
         <tr><td>AB-007</td><td>승급 조건 충족</td><td>승급 버튼 활성화, 서버 승급 요청 가능</td><td>등급, 최대 레벨, 효과 갱신</td><td>재료/골드 차감 원자성</td></tr>
         <tr><td>AB-008</td><td>승급 조건 미충족</td><td>부족 조건별 행을 비활성/강조</td><td>승급 버튼 비활성</td><td>부족 조건 표시 정확성</td></tr>
       </table>
@@ -708,19 +710,32 @@ flowchart TD
     <section id="progress">
       <h2>12. 진행 구조</h2>
       <h3>12.1 레벨업</h3>
-      <p>어빌리티 레벨업은 Active 어빌리티 사용을 핵심 트리거로 삼는다. Active 어빌리티 사용 시 동일 태그 어빌리티가 일정 확률로 경험치를 획득하는 구조를 기준으로 작성한다.</p>
+      <p>어빌리티 레벨업은 해당 어빌리티를 Active 슬롯에 장착해 스킬을 시전(사용)할 때마다 경험치가 누적되는 <b>사용 횟수 기반</b> 구조다. 확률 판정이 아니라 시전 1회당 일정량이 쌓이며, 어빌리티 쿨타임을 줄여 시전 빈도를 높일수록 레벨업이 빨라진다. 경험치는 사용한 그 어빌리티에만 가산된다.</p>
       <table>
         <tr><th>항목</th><th>기획 내용</th><th>UI/로그</th><th>개발 체크</th></tr>
-        <tr><td>발동 트리거</td><td>Active 어빌리티 사용</td><td>스킬 사용, 쿨타임 표시</td><td>전투 서버 기준으로 사용 성공 여부 확정</td></tr>
-        <tr><td>성장 대상</td><td>사용한 어빌리티와 동일 태그에 속한 어빌리티</td><td>필요 시 성장 획득 로그 출력</td><td>동일 태그 판정은 서버 데이터 기준</td></tr>
-        <tr><td>Passive 처리</td><td>직접 사용 트리거가 없으므로 사용 기반 레벨업 대상에서 제외</td><td>상세 설명에 Passive 효과만 표시</td><td>Passive가 잘못 HUD 사용 슬롯에 배치되지 않도록 처리</td></tr>
-        <tr><td>확률/수치</td><td>운영 데이터로 관리</td><td>일반 UI에는 상세 확률을 표시하지 않을 수 있음</td><td>이벤트/버프 배율과 중첩 정책 필요</td></tr>
+        <tr><td>발동 트리거</td><td>Active 슬롯 장착 + 스킬 시전(사용). 시전 1회당 EXP 가산(확률 아님)</td><td>스킬 사용, 쿨타임 표시</td><td>전투 서버 기준 사용 성공 시 1회 집계</td></tr>
+        <tr><td>성장 대상</td><td>시전한 바로 그 어빌리티 (동일 태그 전체가 함께 오르지 않음)</td><td>성장 획득 로그 출력</td><td>사용된 ability_id에만 EXP 가산</td></tr>
+        <tr><td>만렙 처리</td><td>최대 레벨 도달 시 추가로 시전해도 더 오르지 않음</td><td>만렙(예: 90/90) 표시</td><td>최대 레벨에서 EXP 가산 차단</td></tr>
+        <tr><td>가속 수단</td><td>어빌리티 쿨타임 감소(시간역행·재사용감소)로 시전 빈도↑, 자동사냥 자동사용으로 누적</td><td>자동사용 토글</td><td>쿨감 적용 후 시전 간격/누적 검증</td></tr>
+        <tr><td>Passive 처리</td><td>시전 트리거가 없어 사용 기반 레벨업 제외 (키우려면 Active로 전환해 사용)</td><td>상세 설명에 Passive 효과만 표시</td><td>Passive가 HUD 사용 슬롯에 배치되지 않도록 처리</td></tr>
+        <tr><td>수치(비공개)</td><td>1회 시전당 정확한 EXP량·피해/몹 등급 가중 여부는 운영 데이터로 공식 비공개</td><td>일반 UI에는 상세 수치 미표시</td><td>이벤트/버프 배율과 중첩 정책 필요</td></tr>
       </table>
+      <div class="viz"><pre class="mermaid">
+flowchart LR
+    A["Active 슬롯<br/>장착"] --> B["스킬 시전"]
+    B --> C["EXP +N 누적"]
+    C --> D{"만렙?"}
+    D -->|아니오| B
+    D -->|예| E["레벨업 정지"]
+    F["쿨타임 감소<br/>시간역행·재사용감소"] -. 시전 빈도 증가 .-> B
+</pre><div class="viz-cap">도식 11. 어빌리티 EXP 누적 루프 (사용 횟수 기반, 쿨감으로 가속)</div></div>
       <h3>12.2 승급</h3>
       <div class="viz"><pre class="mermaid">
 flowchart LR
-    G0["초급"] --> G1["중급"] --> G2["숙련"] --> G3["전문가"] --> G4["장인"] --> G5["마스터"] --> G6["각성"]
-</pre><div class="viz-cap">도식 5. 승급 라인 (각성 = 최종 단계)</div></div>
+    G0["초급<br/>Lv 20"] --> G1["중급<br/>Lv 40"] --> G2["숙련<br/>Lv 60"] --> G3["전문가"] --> G4["장인"] --> G5["마스터<br/>I · II · III<br/>최대 Lv 140"] --> G6["각성<br/>1~5단계<br/>레벨 캡 없음"]
+    classDef hi fill:#3a2f12,stroke:#d4b15f,color:#f0e6c8;
+    class G5,G6 hi;
+</pre><div class="viz-cap">도식 5. 승급 라인 - 초급~마스터(I·II·III) 후 각성(1~5단계)</div></div>
       <table>
         <tr><th>단계</th><th>조건</th><th>소모</th><th>결과</th><th>표시</th></tr>
         <tr><td>초급 → 중급</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>승급서, 골드</td><td>등급/최대 레벨/효과 증가</td><td>승급 모달 2열 비교</td></tr>
@@ -730,6 +745,16 @@ flowchart LR
         <tr><td>장인 → 마스터</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>상위 재료, 골드</td><td>전설급 운용 구간</td><td>확인 팝업 권장</td></tr>
         <tr><td>마스터 → 각성</td><td>승급 최종 조건 충족</td><td>각성 단계 재료, 골드</td><td>승급 라인의 최종 단계 도달</td><td>각성 탭 결과 비교</td></tr>
       </table>
+      <p style="margin-top:10px">실제 승급 모달 확인(예: 강화 태그 '화염 정령'). 다음 등급 승급 조건은 ① 현재 등급 최대 레벨 달성(중급 최대 40) + ② 해당 태그 종합 레벨 도달(숙련 승급 = 강화 태그 종합 60)이며, 소모는 승급서 + 골드(숙련 50,000)다. 등급이 오르면 최대 레벨 상한(중급 40 → 숙련 60)과 Active 피해(70%+70% → 80%+80%) · Passive 수치(치명타 피해 +6% → +7%)가 함께 상승한다.</p>
+      <p style="margin-top:8px"><b>각성 단계</b>는 어빌리티 레벨 140 도달 시 진입하며, 일반 승급과 달리 <b>8번째 어빌리티 슬롯</b>을 개방한다. 8번째 슬롯으로 태그 4세트 조합이 가능해져 <b>각성 직업 70종</b>이 추가로 열리고(전문화 레벨 101 돌파 시 추가 '어빌리티 개방권' 획득), 더 강한 능력치·스킬 효과를 얻는다. </p>
+      <h3>12.2.1 마스터 · 각성 세부 단계</h3>
+      <p>마스터와 각성은 단일 단계가 아니라 내부 세부 단계로 나뉜다(게임 내 승급/각성 모달 확인).</p>
+      <table>
+        <tr><th>등급</th><th>세부 단계</th><th>진입 필요조건</th><th>소모</th><th>비고</th></tr>
+        <tr><td>마스터</td><td>I · II · III (3단계)</td><td>레벨 120 달성 + 해당 태그 종합 레벨 450</td><td>승급서 + 골드 1,000,000</td><td>최대 레벨 140. 어빌 140 도달 시 어빌리티 포인트 +1p</td></tr>
+        <tr><td>각성</td><td>1 ~ 5 (5단계)</td><td>어빌리티 레벨 140 달성 + 해당 태그 종합 레벨 450</td><td>재료 + 골드 50,000,000 + 특수 재료</td><td>8번째 슬롯 · 4태그 · 각성 직업 70종과 연결</td></tr>
+      </table>
+      <p style="font-size:12px;color:#a69d87">예시: 방어 태그 '방어 태세' 기준 — 마스터 II Passive 인내 +55, 각성 Passive 인내 +77. 단계별 정확한 효과 증가폭은 어빌리티마다 다르며, 등급이 오를수록 Active에 부가효과(예: 받는 피해 감소)가 더해진다. 마스터까지는 등급별 최대 레벨이 있으나 각성은 레벨 캡 없이 1~5 단계로만 성장한다. 진입 조건의 '태그 종합 레벨 450'은 어빌리티 본인 레벨이 아니라 같은 태그 어빌리티들의 레벨 합계 조건이며, 마스터·각성 모두 450으로 동일하다(어빌 본인 레벨만 120→140으로 다름).</p>
       <h3>12.3 직업 레벨 / 마일스톤</h3>
       <div class="viz"><div class="viz-tl" style="grid-template-columns:repeat(7,1fr)">
         <div class="viz-ms"><div class="pt">1</div><div class="lab">시그니처<br><b>50중첩</b></div></div>
@@ -1271,6 +1296,7 @@ stateDiagram-v2
     <section id="next">
       <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
   <script>mermaid.initialize({startOnLoad:true,theme:'dark',securityLevel:'loose',themeVariables:{background:'#0f1626',primaryColor:'#1d2436',primaryTextColor:'#e8ebf4',primaryBorderColor:'#2a3350',lineColor:'#5fb8ff',fontSize:'13px'}});</script>
-  <a href="index.html" style="position:fixed;bottom:18px;right:18px;z-index:99999;background:#1d2436;color:#e8ebf4;border:1px solid #d4b15f;padding:10px 16px;border-radius:10px;font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 3px 14px rgba(0,0,0,.45)">&larr; 포트폴리오 대시보드</a>
+  <style>@keyframes lnpulse2{0%,100%{box-shadow:0 2px 10px rgba(212,177,95,.30)}50%{box-shadow:0 2px 18px rgba(212,177,95,.75)}}#ln-back:hover{background:#e6c576;transform:translateY(-1px)}</style>
+<a id="ln-back" href="index.html" style="position:fixed;top:14px;right:22px;z-index:99999;display:inline-flex;align-items:center;background:#d4b15f;color:#1a1f2e;border:none;padding:11px 20px;border-radius:10px;font:800 14px/1 system-ui,-apple-system,sans-serif;text-decoration:none;letter-spacing:-.2px;transition:.15s;animation:lnpulse2 2.4s ease-in-out infinite">&larr; 대시보드로 돌아가기</a>
 </body>
 </html>
