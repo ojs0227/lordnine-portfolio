@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로드나인 어빌리티 시스템 기획서 v9 (UI 통합본)</title>
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --paper: #fffaf1;
+      --ink: #211b16;
+      --muted: #6f6255;
+      --line: #d7c8b4;
+      --deep: #1b2421;
+      --deep2: #24332f;
+      --gold: #b9914d;
+      --gold2: #e1c27b;
+      --teal: #2f8b83;
+      --red: #9e5047;
+      --blue: #436f92;
+      --purple: #72598b;
+      --green: #4f7d57;
+      --card: #fffdf8;
+      --shadow: 0 20px 50px rgba(41, 30, 16, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(185,145,77,.12), transparent 28%), var(--bg);
+      color: var(--ink);
+      font: 15px/1.75 "Segoe UI", "Malgun Gothic", AppleSDGothicNeo, sans-serif;
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+      background: linear-gradient(180deg, #18211f, #101615);
+      color: #efe6d7; padding: 22px 18px; border-right: 1px solid rgba(225,194,123,.28);
+    }
+    .brand { font-weight: 800; color: var(--gold2); font-size: 19px; margin-bottom: 4px; }
+    .subbrand { color: #b9ad9e; font-size: 12px; margin-bottom: 22px; }
+    nav a {
+      display: block; padding: 7px 8px; margin: 3px 0; border-radius: 6px;
+      color: #d7cebf; font-size: 13px; border: 1px solid transparent;
+    }
+    nav a:hover { background: rgba(225,194,123,.08); border-color: rgba(225,194,123,.22); color: #fff; }
+    .nav-group { margin: 16px 0 6px; font-size: 11px; color: var(--gold2); text-transform: uppercase; letter-spacing: .08em; }
+    main { padding: 34px 38px 80px; max-width: 1440px; }
+    .hero {
+      background: linear-gradient(135deg, #18221f 0%, #273a35 62%, #533f25 100%);
+      color: #fff7e8; border: 1px solid rgba(225,194,123,.45);
+      box-shadow: var(--shadow); padding: 34px; border-radius: 8px; position: relative; overflow: hidden;
+    }
+    .hero:after {
+      content: ""; position: absolute; right: -90px; top: -120px; width: 300px; height: 300px;
+      border: 1px solid rgba(225,194,123,.25); transform: rotate(38deg);
+    }
+    h1 { margin: 0; font-size: 36px; line-height: 1.22; letter-spacing: 0; }
+    h1 span { color: var(--gold2); }
+    .hero p { margin: 12px 0 0; max-width: 900px; color: #ddd2c0; }
+    .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 24px; }
+    .meta { background: rgba(255,255,255,.06); border: 1px solid rgba(225,194,123,.22); border-radius: 6px; padding: 12px; }
+    .meta b { display: block; color: var(--gold2); font-size: 18px; }
+    .meta span { color: #c9bdad; font-size: 12px; }
+    section {
+      margin: 28px 0; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 8px; padding: 26px; box-shadow: 0 8px 26px rgba(64,44,20,.06);
+    }
+    h2 { margin: 0 0 18px; font-size: 25px; line-height: 1.35; }
+    h3 { margin: 28px 0 10px; font-size: 18px; color: #2c3b37; }
+    h4 { margin: 18px 0 8px; font-size: 15px; color: #473629; }
+    p { margin: 8px 0 14px; color: #43382f; }
+    .lead { font-size: 16px; color: #342a22; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 15px;
+    }
+    .card strong { display: block; margin-bottom: 6px; color: #201912; }
+    .pill {
+      display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px;
+      border-radius: 999px; background: #efe2cd; color: #4a3827; border: 1px solid #dac3a1;
+      font-size: 12px; font-weight: 700; margin: 2px 4px 2px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; background: var(--card); border: 1px solid var(--line); }
+    th, td { border: 1px solid var(--line); padding: 10px 11px; vertical-align: top; }
+    th { background: #eee2ce; color: #2e241b; text-align: left; font-size: 13px; }
+    td { color: #473c32; }
+    .flow { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; align-items: stretch; }
+    .flow .node {
+      min-width: 150px; flex: 1; background: #18221f; color: #f5ead6; border: 1px solid rgba(225,194,123,.42);
+      border-radius: 7px; padding: 13px; position: relative;
+    }
+    .flow .node b { display: block; color: var(--gold2); margin-bottom: 4px; }
+    .flow .node small { color: #bdb1a0; }
+    .formula {
+      display: inline-block; padding: 12px 18px; background: #1c2724; color: var(--gold2);
+      border: 1px solid rgba(225,194,123,.45); border-radius: 6px; font-weight: 800; font-size: 20px;
+    }
+    .note {
+      border-left: 4px solid var(--gold); background: #fff6e5; padding: 12px 14px; color: #483a2d; margin: 14px 0;
+    }
+    .warn { border-left-color: var(--red); background: #fff1ee; }
+    .ok { border-left-color: var(--green); background: #f0f8ef; }
+    .tag-swatch { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+    .t-combat{background:#b84338}.t-scout{background:#a23b4f}.t-spell{background:#2f79a8}.t-defense{background:#bd8a27}
+    .t-enhance{background:#4c9b4c}.t-support{background:#88a932}.t-vital{background:#c1a521}.t-trick{background:#9a7651}
+    .wire { background: #151d1b; color: #e8ddc9; border-radius: 8px; border: 1px solid rgba(225,194,123,.42); padding: 14px; }
+    .wire-title { color: var(--gold2); font-weight: 800; margin-bottom: 10px; }
+    .wire-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; }
+    .wire-panel { border: 1px solid rgba(225,194,123,.28); background: rgba(255,255,255,.04); border-radius: 6px; padding: 10px; min-height: 190px; }
+    .slot-stack { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+    .slot { border: 1px solid rgba(69,196,180,.38); background: rgba(47,139,131,.16); min-height: 46px; border-radius: 5px; padding: 6px; font-size: 12px; }
+    .mini-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+    .mini-card { border: 1px solid rgba(225,194,123,.24); background: rgba(255,255,255,.04); padding: 7px; min-height: 42px; border-radius: 5px; font-size: 12px; }
+    .hud { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+    .hud .skill { width:54px; height:54px; border-radius:7px; border:1px solid rgba(225,194,123,.5); display:grid; place-items:center; background:#2d2a23; color:#ffe2a1; font-weight:800; }
+    .two-col { columns: 2; column-gap: 32px; }
+    code { background: #eee2ce; padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 1040px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; }
+      main { padding: 22px 16px 60px; }
+      .meta-grid, .grid-2, .grid-3, .wire-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+
+    /* ===== 도식/비주얼 ===== */
+    .viz{background:#0f1626;border:1px solid #2a3350;border-radius:10px;padding:16px;margin:14px 0;color:#e8ebf4}
+    .viz .mermaid{background:transparent;text-align:center}
+    .viz-cap{font-size:12px;color:#9aa4c0;margin-top:8px;text-align:center}
+    .viz-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    @media(max-width:760px){.viz-legend{grid-template-columns:repeat(2,1fr)}}
+    .viz-chip{display:flex;align-items:center;gap:9px;background:#1d2436;border:1px solid #2a3350;border-radius:9px;padding:9px 11px}
+    .viz-dot{width:24px;height:24px;border-radius:6px;flex:0 0 auto}
+    .viz-chip .nm{font-weight:700;font-size:13px;color:#e8ebf4}
+    .viz-chip .role{font-size:11px;color:#9aa4c0}
+    .viz-board{display:grid;gap:9px;max-width:560px;margin:4px auto}
+    .viz-brow{display:grid;grid-template-columns:64px 1fr 64px;gap:9px;align-items:center}
+    .viz-slot{background:#1d2436;border:1px solid #3a5e6a;border-radius:8px;min-height:50px;display:grid;place-items:center;position:relative;font-size:12px;color:#cdd3e2;text-align:center}
+    .viz-slot b{position:absolute;left:6px;top:3px;color:#5fb8ff;font-size:11px}
+    .viz-slot.lk{border-color:#69363c;background:rgba(72,24,28,.4);color:#c99}
+    .viz-bmid{text-align:center}
+    .viz-bmid .tn{font-weight:800;color:#ffb454}
+    .viz-bmid .as{font-size:11px;color:#9aa4c0}
+    .viz-tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 4px}
+    .viz-tl:before{content:"";position:absolute;left:6%;right:6%;top:18px;height:3px;background:linear-gradient(90deg,#46d39a,#5fb8ff,#b48cff);border-radius:3px}
+    .viz-ms{text-align:center;position:relative}
+    .viz-ms .pt{width:38px;height:38px;border-radius:50%;background:#1d2436;border:2px solid #ffb454;color:#ffb454;font-weight:800;display:grid;place-items:center;margin:0 auto;position:relative;z-index:1;font-size:13px}
+    .viz-ms .lab{font-size:12px;margin-top:8px;color:#e8ebf4}
+    .viz-ms .lab b{color:#46d39a}
+    .viz-gauge{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#5fb8ff 0% 6%, #232c40 6% 100%)}
+    .viz-gauge .inr{width:104px;height:104px;border-radius:50%;background:#0f1626;display:grid;place-items:center;text-align:center}
+    .viz-gauge .pct{font-size:24px;font-weight:800;color:#5fb8ff}
+    .viz-gauge .sb{font-size:11px;color:#9aa4c0}
+  
+
+    /* ===== v2 UI 와이어프레임 (스코프: .lnwire) ===== */
+    .lnwire{background:#0b0f0f;color:#f0eadb;font-family:"Malgun Gothic",Arial,sans-serif;line-height:1.45;border:1px solid #2d2b22;border-radius:8px;padding:8px;margin:14px 0;display:block}
+    .lnwire main{padding:0!important;display:grid;gap:24px}
+.lnwire{
+      --bg:#0f1414;
+      --panel:#171c1c;
+      --panel2:#202626;
+      --line:#4b4431;
+      --gold:#b89a54;
+      --gold2:#ead48a;
+      --mint:#55d6ca;
+      --green:#81e66e;
+      --red:#9a3c42;
+      --ink:#f0eadb;
+      --muted:#a69d87;
+      --dim:#585544;
+    }.lnwire *{ box-sizing:border-box; }.lnwire{
+      margin:0;
+      background:#0b0f0f;
+      color:var(--ink);
+      font-family:"Malgun Gothic", Arial, sans-serif;
+      line-height:1.45;
+    }.lnwire header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:16px 22px;
+      background:#101414;
+      border-bottom:1px solid #302b20;
+    }.lnwire header h1{ margin:0; font-size:20px; color:var(--gold2); }.lnwire header p{ margin:0; color:var(--muted); font-size:13px; }.lnwire nav{ display:flex; flex-wrap:wrap; gap:8px; }.lnwire nav a{
+      color:var(--ink);
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:#181b19;
+      padding:6px 10px;
+      border-radius:4px;
+      font-size:13px;
+    }.lnwire main{ padding:24px; display:grid; gap:30px; }.lnwire section{
+      background:#111616;
+      border:1px solid #2d2b22;
+      box-shadow:0 12px 28px rgba(0,0,0,.25);
+      padding:20px;
+    }.lnwire h2{ margin:0 0 16px; color:var(--gold2); font-size:22px; }.lnwire h3{ margin:0 0 10px; font-size:15px; color:var(--gold2); }.lnwire .caption{ margin:-8px 0 18px; color:var(--muted); font-size:13px; }.lnwire .screen{
+      position:relative;
+      width:100%;
+      min-height:720px;
+      background:
+        radial-gradient(circle at 58% 45%, rgba(66,93,83,.3), transparent 28%),
+        linear-gradient(180deg, #141919, #0f1414);
+      border:1px solid #3b3628;
+      overflow:hidden;
+    }.lnwire .topbar{
+      height:38px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 18px;
+      background:#151919;
+      border-bottom:1px solid #303326;
+      color:var(--gold2);
+      font-size:13px;
+    }.lnwire .tabs{
+      height:44px;
+      display:flex;
+      align-items:end;
+      gap:24px;
+      padding:0 18px;
+      background:#171b1b;
+      border-bottom:1px solid #323328;
+    }.lnwire .tab{
+      padding:0 0 10px;
+      color:#8f8a7b;
+      font-weight:700;
+    }.lnwire .tab.active{ color:var(--gold2); border-bottom:2px solid var(--gold); }.lnwire .ability-layout{
+      display:grid;
+      grid-template-columns: 35% 38% 27%;
+      height:638px;
+    }.lnwire .left-list, .lnwire .right-info{
+      padding:14px;
+      background:rgba(10,12,12,.4);
+    }.lnwire .left-list{ border-right:1px solid #303328; }.lnwire .right-info{ border-left:1px solid #303328; }.lnwire .card-grid{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(78px, 1fr));
+      gap:9px;
+    }.lnwire .ability-card{
+      position:relative;
+      min-height:118px;
+      background:linear-gradient(180deg, #202525, #141818);
+      border:1px solid #37372b;
+      padding:8px 6px;
+      text-align:center;
+    }.lnwire .ability-card.equipped{ border-color:var(--mint); box-shadow:0 0 0 1px rgba(85,214,202,.3) inset; }.lnwire .ability-card.locked{ opacity:.52; }.lnwire .label{
+      position:absolute;
+      left:4px;
+      top:4px;
+      color:var(--green);
+      font-size:11px;
+      font-weight:700;
+    }.lnwire .type{
+      position:absolute;
+      right:5px;
+      top:4px;
+      color:var(--mint);
+      font-size:11px;
+      font-weight:700;
+    }.lnwire .icon{
+      width:48px;
+      height:48px;
+      margin:22px auto 8px;
+      border-radius:50%;
+      border:1px solid #66542d;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color:var(--gold2);
+      background:#151818;
+    }.lnwire .icon.red{ color:#e07373; border-color:#704044; }.lnwire .icon.green{ color:#a7f06b; border-color:#587044; }.lnwire .icon.blue{ color:#6ec7ff; border-color:#405b70; }.lnwire .card-name{ font-size:12px; font-weight:700; }.lnwire .card-level{ color:#ddd0a7; font-size:12px; margin-top:2px; }.lnwire .lock{ position:absolute; bottom:6px; left:50%; transform:translateX(-50%); color:var(--gold2); font-size:13px; }.lnwire .center-board{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }.lnwire .circle{
+      position:absolute;
+      width:360px;
+      height:360px;
+      border-radius:50%;
+      border:1px solid rgba(85,214,202,.25);
+      background:radial-gradient(circle, rgba(85,214,202,.12), transparent 58%);
+    }.lnwire .equip-list{
+      position:relative;
+      z-index:2;
+      width:300px;
+      display:grid;
+      gap:8px;
+    }.lnwire .equip-row{
+      display:grid;
+      grid-template-columns:74px 1fr 74px;
+      gap:8px;
+      align-items:center;
+      border-bottom:1px solid rgba(85,214,202,.25);
+      padding:5px 0;
+    }.lnwire .equip-slot{
+      min-height:58px;
+      background:rgba(16,22,22,.88);
+      border:1px solid #365e5a;
+      display:grid;
+      place-items:center;
+      position:relative;
+    }.lnwire .equip-slot.locked{ border-color:#69363c; background:rgba(72,24,28,.65); }.lnwire .slot-type{
+      position:absolute;
+      left:4px;
+      top:2px;
+      color:var(--mint);
+      font-size:12px;
+      font-weight:700;
+    }.lnwire .tag-name{ text-align:center; color:var(--mint); font-size:13px; font-weight:700; }.lnwire .tag-sub{ text-align:center; color:#9d9583; font-size:12px; }.lnwire .unlock{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }.lnwire .button{
+      min-height:38px;
+      display:grid;
+      place-items:center;
+      border:1px solid #62553b;
+      background:#3a3933;
+      color:#dfd4b8;
+      font-weight:700;
+    }.lnwire .button.primary{ background:#5b4b2d; color:#fff1ba; }.lnwire .right-card{
+      border:1px solid #53482e;
+      background:#111514;
+      min-height:100%;
+      padding:14px;
+    }.lnwire .job-title{ text-align:center; color:#e5d8a9; font-size:19px; font-weight:800; margin:8px 0 6px; }.lnwire .job-sub{ text-align:center; color:#f1e8cf; margin-bottom:12px; }.lnwire .tag-icons{ display:flex; justify-content:center; gap:16px; padding:10px 0 16px; border-bottom:1px solid #413b2b; }.lnwire .tag-token{ text-align:center; color:var(--muted); font-size:12px; }.lnwire .tag-token .icon{ margin:0 auto 4px; width:42px; height:42px; }.lnwire .bonus-list{ display:grid; gap:0; margin-top:10px; }.lnwire .bonus{
+      display:grid;
+      grid-template-columns:58px 1fr;
+      gap:10px;
+      align-items:center;
+      min-height:68px;
+      border-bottom:1px solid #2f3028;
+    }.lnwire .badge{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      border:1px solid #55513c;
+      color:var(--gold2);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      background:#181b1a;
+    }.lnwire .bonus strong{ color:#9ff071; }.lnwire .bottom-hint{
+      position:absolute;
+      left:14px;
+      bottom:10px;
+      color:var(--muted);
+      font-size:12px;
+    }.lnwire .modal-screen{ min-height:620px; display:grid; place-items:center; }.lnwire .dim-bg{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(8,10,10,.7), rgba(8,10,10,.86));
+    }.lnwire .modal{
+      position:relative;
+      z-index:2;
+      width:min(920px, 92%);
+      background:#101312;
+      border:1px solid #6c5b35;
+      box-shadow:0 20px 60px rgba(0,0,0,.5);
+      padding:18px;
+    }.lnwire .modal-title{
+      text-align:center;
+      color:#e3d39c;
+      font-size:22px;
+      font-weight:800;
+      padding-bottom:10px;
+      border-bottom:1px solid #3c3424;
+    }.lnwire .detail-grid{ display:grid; grid-template-columns:240px 1fr; gap:18px; margin-top:16px; }.lnwire .big-card{
+      min-height:300px;
+      border:1px solid #4e442d;
+      background:#191d1c;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:18px;
+    }.lnwire .big-card .icon{ width:88px; height:88px; font-size:34px; }.lnwire .spec-table{ display:grid; gap:10px; }.lnwire .spec-row{ display:grid; grid-template-columns:120px 1fr; gap:12px; border-bottom:1px solid #2e3028; padding:8px 0; }.lnwire .spec-row b{ color:#d9c98e; }.lnwire .effect-block{
+      border:1px solid #333327;
+      background:#151918;
+      padding:12px;
+      margin-top:10px;
+    }.lnwire .effect-title{ color:var(--mint); font-weight:800; }.lnwire .promotion-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:16px; }.lnwire .grade-tabs{ display:flex; justify-content:space-around; gap:8px; border-bottom:1px solid #3c3424; margin-top:12px; }.lnwire .grade-tabs span{ color:#8d8878; padding:8px 4px; font-weight:700; }.lnwire .grade-tabs .active{ color:#e8d48c; border-bottom:2px solid var(--gold); }.lnwire .compare{
+      border:1px solid #3c3a2e;
+      padding:14px;
+      background:#151818;
+      min-height:260px;
+    }.lnwire .reqs{
+      margin-top:14px;
+      border-top:1px solid #403a2b;
+      padding-top:12px;
+      display:grid;
+      gap:8px;
+    }.lnwire .req{ display:flex; justify-content:space-between; border:1px solid #2e3028; padding:8px 10px; }.lnwire .ok{ color:#85e66a; }.lnwire .no{ color:#f08b7d; }.lnwire .preset-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }.lnwire .preset{
+      border:1px solid #55492e;
+      background:#161a19;
+      padding:14px;
+      min-height:210px;
+    }.lnwire .preset.active{ border-color:var(--mint); }.lnwire .preset h3{ display:flex; justify-content:space-between; align-items:center; }.lnwire .mini-tags{ display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }.lnwire .chip{
+      border:1px solid #4e4832;
+      color:#d7c891;
+      padding:4px 7px;
+      font-size:12px;
+      background:#20231f;
+    }.lnwire .hud-screen{
+      min-height:640px;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.08), transparent 38%),
+        linear-gradient(180deg, #33413b, #111716);
+      position:relative;
+      overflow:hidden;
+    }.lnwire .terrain{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(35deg, transparent 0 48%, rgba(255,255,255,.08) 49% 51%, transparent 52%),
+        linear-gradient(120deg, transparent 0 55%, rgba(255,255,255,.08) 56% 58%, transparent 59%);
+      opacity:.8;
+    }.lnwire .hud-top-left, .lnwire .hud-quest, .lnwire .hud-bottom, .lnwire .hud-skills, .lnwire .hud-buffs{
+      position:absolute;
+      z-index:2;
+    }.lnwire .hud-top-left{ left:16px; top:14px; width:260px; }.lnwire .bar{ height:14px; background:#2b2e2b; border:1px solid #5d4b4b; margin-bottom:4px; }.lnwire .bar span{ display:block; height:100%; background:#a92d3f; }.lnwire .bar.mp span{ background:#5485bd; }.lnwire .hud-buffs{ left:16px; top:72px; display:flex; gap:4px; flex-wrap:wrap; width:260px; }.lnwire .buff{ width:24px; height:24px; border:1px solid #768f78; background:#203029; display:grid; place-items:center; font-size:11px; }.lnwire .hud-quest{ right:28px; top:80px; width:300px; background:rgba(10,12,12,.34); padding:12px; }.lnwire .quest{ border-bottom:1px solid rgba(255,255,255,.2); padding:8px 0; }.lnwire .hud-bottom{ left:50%; bottom:18px; transform:translateX(-50%); display:flex; gap:8px; }.lnwire .hotkey{ width:54px; height:54px; border:1px solid #6a5735; background:rgba(15,16,14,.82); display:grid; place-items:center; position:relative; }.lnwire .hotkey .num{ position:absolute; bottom:2px; right:4px; color:#bfa76b; font-size:11px; }.lnwire .hud-skills{ right:24px; bottom:26px; display:grid; grid-template-columns:repeat(3, 56px); gap:8px; }.lnwire .skill{ width:56px; height:56px; border-radius:50%; border:2px solid #7d6538; background:#181a16; display:grid; place-items:center; position:relative; font-weight:900; color:#e5d38c; }.lnwire .skill.cool::after{ content:"25s"; position:absolute; inset:0; background:rgba(0,0,0,.55); border-radius:50%; display:grid; place-items:center; color:#ffe79b; }.lnwire .auto{ position:absolute; right:92px; bottom:92px; width:58px; height:58px; border-radius:50%; background:#877239; border:2px solid #f2df91; display:grid; place-items:center; font-size:13px; font-weight:900; }.lnwire .callout{
+      position:absolute;
+      z-index:5;
+      border:1px solid var(--mint);
+      color:#c9fffa;
+      background:rgba(8,18,18,.78);
+      padding:8px 10px;
+      font-size:12px;
+    }.lnwire .callout::before{ content:""; position:absolute; width:28px; height:1px; background:var(--mint); }.lnwire .callout.hud{ right:206px; bottom:78px; }.lnwire .callout.hud::before{ right:-28px; top:16px; }
+    @media (max-width: 980px) {.lnwire header{ align-items:flex-start; flex-direction:column; }.lnwire .ability-layout{ grid-template-columns:1fr; height:auto; }.lnwire .screen{ min-height:auto; }.lnwire .center-board{ min-height:500px; }.lnwire .detail-grid, .lnwire .promotion-grid, .lnwire .preset-grid{ grid-template-columns:1fr; }
+    }
+  
+
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">LORD NINE</div>
+    <div class="subbrand">Ability System Design v9 · 시스템+UI 통합본</div>
+    <nav>
+      <div class="nav-group">문서</div>
+      <a href="#overview">01. 문서 개요</a>
+      <a href="#summary">02. 핵심 요약</a>
+      <a href="#terms">03. 용어 정의</a>
+      <a href="#core">04. 시스템 개요</a>
+      <a href="#structure">05. 핵심 구조</a>
+      <a href="#connection">06. 연결 구조</a>
+      <div class="nav-group">규칙</div>
+      <a href="#unlock">07. 진입/해금</a>
+      <a href="#components">08. 구성 요소</a>
+      <a href="#judge">09. 분류/판정</a>
+      <a href="#rules">10. 세부 규칙</a>
+      <a href="#special">11. 특수 케이스</a>
+      <a href="#progress">12. 진행 구조</a>
+      <a href="#reward">13. 보상/경제</a>
+      <div class="nav-group">구현</div>
+      <a href="#ui">14. UI 구성 · 와이어프레임</a>
+      <a href="#flow">15. Flow</a>
+      <a href="#client-server">16. 처리 원칙</a>
+      <a href="#data">17. 데이터</a>
+      <a href="#api">18. API/상태값</a>
+      <a href="#exception">19. 예외 처리</a>
+      
+      <a href="#intent">20. 설계 의도</a>
+      
+    </nav>
+  </aside>
+  <main>
+    <div class="hero">
+      <h1>로드나인 <span>어빌리티 시스템</span> 기획서</h1>
+    </div>
+
+        <section id="overview">
+      <h2>01. 문서 개요</h2>
+      <table>
+        <tr><th>항목</th><th>내용</th></tr>
+        <tr><td>문서명</td><td>로드나인 어빌리티 시스템 기획서</td></tr>
+        <tr><td>대상 시스템</td><td>어빌리티 장착, 태그 조합, 직업 정보, 레벨업, 승급, 각성, HUD 연동</td></tr>
+        <tr><td>작성 목적</td><td>기획, UI/UX, 클라이언트, 서버, QA가 같은 기준으로 어빌리티 시스템을 이해하고 구현할 수 있도록 한다.</td></tr>
+        <tr><td>문서 범위</td><td>어빌리티 자체와 직접 연결되는 직업 판정, 성장, UI, Flow, 데이터, 예외, QA를 포함한다.</td></tr>
+        <tr><td>제외 범위</td><td>무기 마스터리, 장비 강화, 마켓 전체 정책, 콘텐츠 드롭률 세부 수치는 별도 문서로 분리한다.</td></tr>
+      </table>
+    </section>
+
+    <section id="summary">
+      <h2>02. 핵심 요약</h2>
+      <p class="lead">어빌리티 시스템은 캐릭터가 직업을 먼저 고르는 구조가 아니라, 장착한 어빌리티와 태그 조합을 통해 현재 전투 역할과 직업 정보가 구성되는 시스템이다.</p>
+      <div class="grid-3">
+        <div class="card"><strong>선택의 단위</strong>플레이어는 보유한 어빌리티를 슬롯에 장착하고, 장착된 어빌리티의 태그와 효과가 캐릭터 상태에 반영된다.</div>
+        <div class="card"><strong>판정의 단위</strong>시스템은 장착 상태를 기준으로 태그를 집계하고, 일반 직업 또는 특수 직업 조건을 판정한다.</div>
+        <div class="card"><strong>성장의 단위</strong>어빌리티는 사용, 레벨업, 승급, 각성을 통해 성장하며, 직업 정보와 HUD 전투 경험으로 이어진다.</div>
+      </div>
+      <div class="flow">
+        <div class="node"><b>획득</b><small>드롭/보상/상자/거래</small></div>
+        <div class="node"><b>장착</b><small>슬롯 편성</small></div>
+        <div class="node"><b>태그 집계</b><small>전투 역할 계산</small></div>
+        <div class="node"><b>직업 판정</b><small>일반/특수 직업</small></div>
+        <div class="node"><b>성장</b><small>레벨/승급/각성</small></div>
+        <div class="node"><b>전투 반영</b><small>HUD/스탯/효과</small></div>
+      </div>
+      <div class="viz"><pre class="mermaid">
+flowchart LR
+    A["어빌리티 획득"] --> B["슬롯 장착"] --> C["태그 집계"] --> D["직업 판정<br>3태그"] --> E["성장<br>레벨·승급·각성"] --> F["전투 HUD"]
+    F -.->|"Active 사용 시 동일태그 EXP"| E
+    E -.->|"새 빌드 실험"| B
+</pre><div class="viz-cap">도식 1. 성장 루프</div></div>
+    </section>
+
+    <section id="terms">
+      <h2>03. 용어 정의</h2>
+      <table>
+        <tr><th>용어</th><th>정의</th><th>문서 내 사용 기준</th></tr>
+        <tr><td>어빌리티</td><td>캐릭터가 장착 가능한 전투/보조 효과 카드 단위</td><td>개별 보유, 장착, 레벨업, 승급 대상</td></tr>
+        <tr><td>태그</td><td>어빌리티의 성격을 나타내는 분류값</td><td>직업 판정과 동일 태그 레벨업 기준</td></tr>
+        <tr><td>직업 정보</td><td>현재 장착 조합으로 판정된 직업명, 태그, 레벨, 보너스 표시 영역</td><td>우측 상세 패널의 캐릭터 직업 결과 영역</td></tr>
+        <tr><td>Active</td><td>전투 중 스킬처럼 사용되는 어빌리티 효과</td><td>HUD 우측 하단 스킬 슬롯에 노출 가능</td></tr>
+        <tr><td>Passive</td><td>별도 조작 없이 조건 또는 상시로 적용되는 어빌리티 효과</td><td>HUD 사용 슬롯에는 노출하지 않고 효과 정보로 표시</td></tr>
+        <tr><td>레벨업</td><td>어빌리티 경험치 또는 사용 조건에 따라 어빌리티 레벨이 상승하는 성장</td><td>승급 전 단계의 기본 성장</td></tr>
+        <tr><td>승급</td><td>현재 등급 최대 레벨 이후 다음 등급으로 확장하는 절차</td><td>각성은 승급 라인의 최종 단계로 포함</td></tr>
+        <tr><td>각성</td><td>어빌리티 승급 라인의 최종 확장 단계</td><td>별도 독립 기능이 아니라 승급 구조의 마지막 단계로 취급</td></tr>
+        <tr><td>직업 레벨</td><td>직업에 연결된 어빌리티 레벨 합산 또는 직업 정보에서 표시되는 누적 성장값</td><td>직업 보너스와 마일스톤 표시 기준</td></tr>
+        <tr><td>프리셋</td><td>어빌리티 편성 상태를 저장하고 불러오는 기능</td><td>편성, 직업 정보, HUD 슬롯 재계산과 연결</td></tr>
+      </table>
+      <div class="note">본 문서에서는 의미가 불명확한 임의 명칭을 사용하지 않는다. 실제 게임 UI에 없는 표현이 필요한 경우에는 “문서 정의 용어”로 별도 표시해야 한다.</div>
+    </section>
+
+    <section id="core">
+      <h2>04. 시스템 개요</h2>
+      <p>어빌리티는 플레이어가 보유한 전투 기능을 카드처럼 관리하고, 현재 장착한 조합에 따라 직업 정보와 전투 운용이 바뀌는 시스템이다. 이 구조는 보유 어빌리티, 태그 분포, 장착 편성을 중심으로 현재 캐릭터의 전투 역할을 재구성하게 만든다.</p>
+      <div class="grid-2">
+        <div class="card"><strong>플레이어 목적</strong>내가 가진 어빌리티 중 어떤 조합을 장착할지 선택하고, 전투 방식과 직업 정보를 원하는 방향으로 조정한다.</div>
+        <div class="card"><strong>시스템 목적</strong>어빌리티 수집, 성장, 승급, 조합 실험을 장기 목표로 연결하고, 전투 HUD에서 즉시 체감되게 한다.</div>
+      </div>
+      <h3>주요 경험</h3>
+      <table>
+        <tr><th>경험</th><th>사용자 행동</th><th>시스템 반응</th><th>결과</th></tr>
+        <tr><td>조합 탐색</td><td>어빌리티를 장착/해제한다.</td><td>태그를 재집계하고 직업 정보를 갱신한다.</td><td>직업명, 태그, 보너스가 변경된다.</td></tr>
+        <tr><td>전투 사용</td><td>Active 어빌리티를 사용한다.</td><td>효과 적용, 쿨타임, 레벨업 판정을 처리한다.</td><td>HUD에서 스킬처럼 사용 경험을 제공한다.</td></tr>
+        <tr><td>성장 확장</td><td>레벨 조건과 재료를 모아 승급한다.</td><td>등급, 최대 레벨, 효과 수치를 갱신한다.</td><td>상위 등급과 각성 단계로 이어진다.</td></tr>
+      </table>
+    </section>
+
+    <section id="structure">
+      <h2>05. 핵심 구조</h2>
+      <h3>5.1 어빌리티 슬롯 구조</h3>
+      <table>
+        <tr><th>항목</th><th>기획 기준</th><th>UI 표시</th><th>개발 체크</th></tr>
+        <tr><td>장착 슬롯</td><td>어빌리티를 배치하는 중앙 편성 영역</td><td>태그 아이콘, A/P 구분, 레벨/최대레벨</td><td>장착 가능 여부, 중복 장착, 슬롯 잠금 검사</td></tr>
+        <tr><td>좌측 목록</td><td>보유/잠금/필터 상태의 어빌리티 카드 목록</td><td>태그 아이콘, Active/Passive, 장착 표시, 즐겨찾기</td><td>필터/정렬/검색/스크롤 성능</td></tr>
+        <tr><td>우측 직업 정보</td><td>현재 편성으로 판정된 직업 정보와 태그 레벨</td><td>직업명, 레벨, 태그 3종, 마일스톤 보너스</td><td>장착 변경 즉시 재계산</td></tr>
+        <tr><td>상세 팝업</td><td>선택 어빌리티의 효과와 성장 상태 확인</td><td>등급, 레벨, 효과, 승급 버튼</td><td>선택 카드와 팝업 데이터 일치</td></tr>
+        <tr><td>HUD 슬롯</td><td>장착된 Active 어빌리티 중 전투 사용 대상 표시</td><td>우측 하단 스킬 클러스터</td><td>쿨타임, 잠금, 자동 사용, 단축키 동기화</td></tr>
+      </table>
+      <div class="note">중앙 보드는 평면 슬롯 나열이 아니라 <b>직업 태그별 행(行) 구조</b>다. 각 행 = 직업 태그 1개(예: 보조 / 정찰 / 활력)이며, 한 행에 <b>Active 슬롯 1 + Passive 슬롯 1</b>이 묶인다(좌=Active, 우=Passive. 예: 보조 행 = A 신중한 공격 72/80 + P 어둠의 무기 90/90). 잠금 태그행은 "개방" 버튼으로 해금한다.</div>
+      <div class="viz"><div class="viz-board">
+        <div class="viz-brow"><div class="viz-slot"><b>A</b>신중한 공격<br>72/80</div><div class="viz-bmid"><div class="tn">보조</div><div class="as">Active + Passive</div></div><div class="viz-slot"><b>P</b>어둠의 무기<br>90/90</div></div>
+        <div class="viz-brow"><div class="viz-slot"><b>A</b>날카로운 무기<br>87/90</div><div class="viz-bmid"><div class="tn">정찰</div><div class="as">Active + Passive</div></div><div class="viz-slot"><b>P</b>전투 집중<br>90/90</div></div>
+        <div class="viz-brow"><div class="viz-slot"><b>A</b>강화 회복 물약<br>84/90</div><div class="viz-bmid"><div class="tn">활력</div><div class="as">Active + Passive</div></div><div class="viz-slot"><b>P</b>생기 흡수<br>90/90</div></div>
+        <div class="viz-brow"><div class="viz-slot lk"><b>A</b>잠금</div><div class="viz-bmid"><div class="tn" style="color:#9aa4c0">잠금 슬롯</div><div class="as">직업 태그 아님·개방</div></div><div class="viz-slot lk"><b>P</b>잠금</div></div>
+      </div><div class="viz-cap">도식 4. 중앙 보드 - 직업 3태그별 Active+Passive + 잠금 추가 슬롯 (헌터)</div></div>
+      <h3>5.2 기본 데이터 흐름</h3>
+      <div class="flow">
+        <div class="node"><b>Ability_Master</b><small>기본 정보</small></div>
+        <div class="node"><b>Owned_State</b><small>보유/잠금/레벨</small></div>
+        <div class="node"><b>Equip_State</b><small>슬롯 편성</small></div>
+        <div class="node"><b>Tag_Summary</b><small>태그 집계</small></div>
+        <div class="node"><b>Job_State</b><small>직업 정보</small></div>
+        <div class="node"><b>HUD_State</b><small>전투 표시</small></div>
+      </div>
+    </section>
+
+    <section id="connection">
+      <h2>06. 전체 시스템 연결 구조</h2>
+      <table>
+        <tr><th>연결 시스템</th><th>연결 방식</th><th>플레이어 영향</th><th>개발/운영 체크</th></tr>
+        <tr><td>전투</td><td>Active 어빌리티가 스킬처럼 HUD에 배치되고 사용된다.</td><td>쿨타임, 피해, 버프, 기본 공격 변형 체감</td><td>전투 중 편성 변경 제한, 쿨타임 공유 처리</td></tr>
+        <tr><td>직업 정보</td><td>장착 어빌리티 태그 조합으로 현재 직업이 표시된다.</td><td>내 빌드의 역할과 보너스를 확인</td><td>판정 우선순위, 동점, 특수 조건 처리</td></tr>
+        <tr><td>성장</td><td>레벨업, 승급, 각성으로 효과와 최대 레벨이 확장된다.</td><td>장기 육성 목표 형성</td><td>재료 차감, 실패/중복 요청 방지</td></tr>
+        <tr><td>프리셋</td><td>편성 상태를 저장하고 불러온다.</td><td>사냥/PvP/보스용 빌드 전환</td><td>보유 상태 변경 시 프리셋 유효성 재검사</td></tr>
+        <tr><td>경제/보상</td><td>어빌리티북, 승급서, 골드, 거래 가능 항목과 연결된다.</td><td>수집/성장/거래 동기</td><td>획득처, 시세, 재화 소모량 밸런스</td></tr>
+      </table>
+    </section>
+
+    <section id="unlock">
+      <h2>07. 진입 조건 / 해금 조건</h2>
+      <table>
+        <tr><th>항목</th><th>조건</th><th>실패 시 처리</th><th>UI 표시</th></tr>
+        <tr><td>어빌리티 화면 진입</td><td>메뉴에서 어빌리티 진입 가능 상태</td><td>잠금 상태인 경우 해금 조건 안내</td><td>상단 탭 또는 메뉴 아이콘</td></tr>
+        <tr><td>어빌리티 장착</td><td>해당 어빌리티 보유, 슬롯 사용 가능, 전투 중 아님</td><td>장착 차단 및 사유 토스트</td><td>카드 비활성, 슬롯 잠금, 버튼 비활성</td></tr>
+        <tr><td>Active HUD 표시</td><td>장착된 어빌리티가 Active 타입</td><td>HUD에 표시하지 않음</td><td>스킬 아이콘, 쿨타임, 단축키</td></tr>
+        <tr><td>승급</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨, 승급 재료, 골드 충족</td><td>승급 버튼 비활성 및 부족 조건 강조</td><td>승급 모달 하단 체크리스트</td></tr>
+        <tr><td>각성</td><td>승급 라인의 최종 단계 조건 충족</td><td>각성 탭 잠금 또는 조건 부족 표시</td><td>승급 모달 최종 탭</td></tr>
+        <tr><td>프리셋 적용</td><td>프리셋 내 어빌리티를 현재도 보유하고 슬롯 조건 충족</td><td>유효하지 않은 슬롯만 제외하거나 전체 적용 차단</td><td>프리셋 오류 팝업</td></tr>
+      </table>
+    </section>
+
+    <section id="components">
+      <h2>08. 주요 구성 요소</h2>
+      <div class="grid-3">
+        <div class="card"><strong>어빌리티 카드</strong>이름, 태그, 등급, 레벨, Active/Passive, 장착 여부, 잠금 상태를 가진다.</div>
+        <div class="card"><strong>태그</strong>전투, 정찰, 주문, 방어, 강화, 보조, 활력, 재주로 구성되는 분류값이다.</div>
+        <div class="card"><strong>직업 정보</strong>현재 장착 조합으로 산출되는 직업명, 레벨, 보너스, 태그 레벨 표시 영역이다.</div>
+        <div class="card"><strong>승급 모달</strong>초급부터 각성까지 단계별 비교와 조건 체크를 제공한다.</div>
+        <div class="card"><strong>HUD 스킬 슬롯</strong>Active 어빌리티를 전투 조작 대상으로 표시한다.</div>
+        <div class="card"><strong>프리셋</strong>편성 결과를 저장하고 다른 전투 상황에 맞춰 재적용한다.</div>
+      </div>
+      <h3>8.1 태그 상세</h3>
+      <div class="viz"><div class="viz-legend"><div class="viz-chip"><span class="viz-dot" style="background:#b84338"></span><div><div class="nm">전투</div><div class="role">근접·물리</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#a23b4f"></span><div><div class="nm">정찰</div><div class="role">명중·회피·감지</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#2f79a8"></span><div><div class="nm">주문</div><div class="role">마법·원소·제어</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#bd8a27"></span><div><div class="nm">방어</div><div class="role">생존·피해감소</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#4c9b4c"></span><div><div class="nm">강화</div><div class="role">버프·증폭</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#88a932"></span><div><div class="nm">보조</div><div class="role">회복·효율</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#c1a521"></span><div><div class="nm">활력</div><div class="role">HP·지속력</div></div></div><div class="viz-chip"><span class="viz-dot" style="background:#9a7651"></span><div><div class="nm">재주</div><div class="role">확률·쿨타임</div></div></div></div><div class="viz-cap">도식 2. 8 태그 색상</div></div>
+      <table>
+        <tr><th>태그</th><th>역할 방향</th><th>주요 효과 예시</th><th>UI 색상 기준</th></tr>
+        <tr><td><span class="tag-swatch t-combat"></span>전투</td><td>근접/물리 공격</td><td>피해, 연속 공격, 공격 보정</td><td>붉은 계열</td></tr>
+        <tr><td><span class="tag-swatch t-scout"></span>정찰</td><td>기동/명중/회피/감지</td><td>명중, 회피, 추적, 감지(초감각, 정신 마비, 전투 집중)</td><td>적색 계열 (전투와 동일 적색군)</td></tr>
+        <tr><td><span class="tag-swatch t-spell"></span>주문</td><td>마법/원소/제어</td><td>마법 피해, 속성, 상태 이상</td><td>청색 계열</td></tr>
+        <tr><td><span class="tag-swatch t-defense"></span>방어</td><td>생존/피해 감소</td><td>방어력, 보호막, 피해 감소</td><td>금색 계열</td></tr>
+        <tr><td><span class="tag-swatch t-enhance"></span>강화</td><td>버프/증폭</td><td>공격력 증가, 속도 증가, 능력 증폭</td><td>녹색 계열</td></tr>
+        <tr><td><span class="tag-swatch t-support"></span>보조</td><td>보조/회복/효율</td><td>회복, 보조 버프, 자원 보정</td><td>연두 계열</td></tr>
+        <tr><td><span class="tag-swatch t-vital"></span>활력</td><td>HP/지속력</td><td>최대 생명력, 회복, 생존 지속</td><td>황색 계열</td></tr>
+        <tr><td><span class="tag-swatch t-trick"></span>재주</td><td>특수/확률/쿨타임</td><td>확률 발동, 쿨타임, 변칙 효과</td><td>금색·갈색 계열</td></tr>
+      </table>
+    </section>
+
+    <section id="judge">
+      <h2>09. 분류 / 조합 / 판정 규칙</h2>
+      <h3>9.1 일반 직업 조합</h3>
+      <p>직업은 태그 조합으로 판정된다. 일반 직업은 <b>3개 태그</b>로 구성된다(예: 헌터=활력·정찰·보조, 궁수=보조·정찰·방어, 모험가=전투·정찰·주문, 주문사=방어·전투·주문). 전체 직업 수는 <b>139종</b>이다.</p>
+      <div class="formula">전체 직업 139종 · 일반 직업 3태그</div>
+      <div class="viz"><pre class="mermaid">
+flowchart TD
+    T["8 태그<br>전투·정찰·주문·방어<br>강화·보조·활력·재주"] --> N["일반 직업<br>3태그 조합"]
+    T --> S["특수·히든 직업<br>6태그 슬롯"]
+    N --> J["전체 직업 139종"]
+    S --> J
+    J --> H["예: 헌터<br>활력·정찰·보조"]
+</pre>
+      <div style="display:flex;align-items:center;gap:18px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+        <div class="viz-gauge"><div class="inr"><div><div class="pct">6%</div><div class="sb">9 / 139</div></div></div></div>
+        <div style="color:#9aa4c0;font-size:13px">직업 수집률</div>
+      </div>
+      <div class="viz-cap">도식 3. 태그 → 직업 판정 구조 + 도감 수집률</div></div>
+      <p>일반 직업은 태그 3개 조합으로 판정되며, 같은 3태그 세트라도 어빌리티 세부·세력 계열에 따라 여러 직업으로 파생된다. 특수·히든 직업(예: <code>[스02] PlayerKill</code>, 태그 슬롯 6개)을 포함해 전체 직업은 139종이다.</p>
+      <h3>9.2 직업 판정 우선순위</h3>
+      <table>
+        <tr><th>우선순위</th><th>판정</th><th>조건</th><th>결과</th><th>예외</th></tr>
+        <tr><td>1</td><td>특수 직업</td><td>특정 어빌리티 조합 또는 특수 조건 충족</td><td>특수 직업 정보 표시</td><td>동시에 여러 조건 충족 시 데이터 우선순위 사용</td></tr>
+        <tr><td>2</td><td>일반 직업</td><td>장착 어빌리티에서 유효 태그 3종 조합 도출</td><td>일반 직업 정보 표시</td><td>동점 태그 발생 시 우선순위 테이블 필요</td></tr>
+        <tr><td>3</td><td>미완성 상태</td><td>직업 판정에 필요한 조합 미달</td><td>직업 정보 일부 비활성</td><td>초기 편성 또는 잠금 상태</td></tr>
+      </table>
+      <h3>9.3 태그 동점 처리</h3>
+      <table>
+        <tr><th>케이스</th><th>처리 기준</th><th>UI 표시</th><th>서버 처리</th></tr>
+        <tr><td>3개 초과 태그가 같은 카운트</td><td>Job_Rule_Priority 테이블의 태그 우선순위 또는 조합 우선순위를 사용</td><td>최종 판정된 3태그만 강조</td><td>클라이언트 임의 판정 금지</td></tr>
+        <tr><td>특수 직업과 일반 직업 동시 충족</td><td>특수 직업 우선</td><td>특수 직업 배지 표시</td><td>우선순위 값이 가장 높은 job_id 반환</td></tr>
+        <tr><td>프리셋 적용 중 일부 어빌리티 미보유</td><td>전체 적용 차단 또는 해당 슬롯 제외 정책 중 하나로 고정</td><td>유효하지 않은 슬롯 표시</td><td>Preset_Apply_Result에 실패 슬롯 포함</td></tr>
+      </table>
+    </section>
+
+    <section id="rules">
+      <h2>10. 세부 규칙</h2>
+      <table>
+        <tr><th>규칙 ID</th><th>조건</th><th>처리</th><th>결과</th><th>QA 포인트</th></tr>
+        <tr><td>AB-001</td><td>어빌리티 카드 선택</td><td>상세 패널 또는 팝업에 선택 어빌리티 정보 표시</td><td>효과, 태그, 레벨, 승급 가능 여부 확인</td><td>목록 카드와 상세 정보 일치</td></tr>
+        <tr><td>AB-002</td><td>빈 슬롯 선택 후 보유 어빌리티 장착</td><td>서버 장착 검증 후 Equip_State 갱신</td><td>중앙 슬롯, 우측 직업 정보, HUD 갱신</td><td>연속 클릭/네트워크 지연 중복 처리</td></tr>
+        <tr><td>AB-003</td><td>장착된 어빌리티 클릭</td><td>해당 어빌리티 상세 팝업 표시 및 해제 버튼 노출</td><td>상세 효과와 Active/Passive 정보 확인</td><td>사용자 제공 이미지와 같은 우측 상세 레이어 확인</td></tr>
+        <tr><td>AB-004</td><td>Active 어빌리티 장착</td><td>전투 HUD 사용 슬롯 후보로 등록</td><td>우측 하단 스킬처럼 아이콘 표시</td><td>쿨타임/단축키/잠금 상태 동기화</td></tr>
+        <tr><td>AB-005</td><td>Passive 어빌리티 장착</td><td>효과는 적용하되 HUD 사용 슬롯에는 배치하지 않음</td><td>직업/스탯/태그 정보 반영</td><td>HUD에 잘못 표시되지 않는지 확인</td></tr>
+        <tr><td>AB-006</td><td>Active 어빌리티 사용</td><td>스킬 효과, 쿨타임, 동일 태그 성장 판정 처리</td><td>전투 로그/쿨타임/성장 결과 표시</td><td>기본 공격 변형 스킬의 쿨타임 공유</td></tr>
+        <tr><td>AB-007</td><td>승급 조건 충족</td><td>승급 버튼 활성화, 서버 승급 요청 가능</td><td>등급, 최대 레벨, 효과 갱신</td><td>재료/골드 차감 원자성</td></tr>
+        <tr><td>AB-008</td><td>승급 조건 미충족</td><td>부족 조건별 행을 비활성/강조</td><td>승급 버튼 비활성</td><td>부족 조건 표시 정확성</td></tr>
+      </table>
+    </section>
+
+    <section id="special">
+      <h2>11. 특수 케이스 / 상위 변형</h2>
+      <h3>11.1 특수 직업군</h3>
+      <p>특수 직업군은 일반 3태그 조합과 별도로, 특정 어빌리티 조합이나 고급 조건을 만족했을 때 표시되는 상위 판정 결과다. 문서에서는 “히든 직업”과 “각성 직업”을 특수 직업군으로 묶고, 세부 조건은 데이터 테이블에서 관리한다.</p>
+      <table>
+        <tr><th>구분</th><th>역할</th><th>발생 조건</th><th>표시</th><th>개발 체크</th></tr>
+        <tr><td>히든 직업</td><td>특정 조합 달성 보상</td><td>정해진 어빌리티/태그 조합 충족</td><td>직업 정보 패널에 특수 배지 표시</td><td>일반 직업보다 우선 판정</td></tr>
+        <tr><td>각성 직업</td><td>승급 라인의 최종 단계와 연결되는 상위 직업 경험</td><td>각성 등급 또는 각성 조건을 충족한 조합</td><td>각성 탭/직업 정보에서 상위 표현</td><td>각성 조건을 승급 데이터와 분리하지 않음</td></tr>
+      </table>
+      <h3>11.2 각성의 개념 위치</h3>
+      <div class="note ok">각성은 별도 독립 시스템이 아니라 승급 구조 안의 최종 단계로 취급한다. 따라서 UI, 데이터, Flow에서도 “승급 → 각성”으로 연결하고, 각성을 별도 성장 메뉴로 분리하지 않는다.</div>
+      <table>
+        <tr><th>구분</th><th>잘못된 처리</th><th>올바른 처리</th></tr>
+        <tr><td>메뉴 구조</td><td>각성을 별도 시스템 메뉴로 분리</td><td>승급 모달의 최종 단계 탭으로 포함</td></tr>
+        <tr><td>데이터 구조</td><td>Awakening_System 별도 테이블로 독립 관리</td><td>Ability_Promotion의 target_grade=각성 단계로 관리</td></tr>
+        <tr><td>Flow</td><td>승급 완료 후 별도 각성 화면으로 이동</td><td>승급 단계 선택에서 각성 조건/결과를 표시</td></tr>
+      </table>
+    </section>
+
+    <section id="progress">
+      <h2>12. 진행 구조</h2>
+      <h3>12.1 레벨업</h3>
+      <p>어빌리티 레벨업은 Active 어빌리티 사용을 핵심 트리거로 삼는다. Active 어빌리티 사용 시 동일 태그 어빌리티가 일정 확률로 경험치를 획득하는 구조를 기준으로 작성한다.</p>
+      <table>
+        <tr><th>항목</th><th>기획 내용</th><th>UI/로그</th><th>개발 체크</th></tr>
+        <tr><td>발동 트리거</td><td>Active 어빌리티 사용</td><td>스킬 사용, 쿨타임 표시</td><td>전투 서버 기준으로 사용 성공 여부 확정</td></tr>
+        <tr><td>성장 대상</td><td>사용한 어빌리티와 동일 태그에 속한 어빌리티</td><td>필요 시 성장 획득 로그 출력</td><td>동일 태그 판정은 서버 데이터 기준</td></tr>
+        <tr><td>Passive 처리</td><td>직접 사용 트리거가 없으므로 사용 기반 레벨업 대상에서 제외</td><td>상세 설명에 Passive 효과만 표시</td><td>Passive가 잘못 HUD 사용 슬롯에 배치되지 않도록 처리</td></tr>
+        <tr><td>확률/수치</td><td>운영 데이터로 관리</td><td>일반 UI에는 상세 확률을 표시하지 않을 수 있음</td><td>이벤트/버프 배율과 중첩 정책 필요</td></tr>
+      </table>
+      <h3>12.2 승급</h3>
+      <div class="viz"><pre class="mermaid">
+flowchart LR
+    G0["초급"] --> G1["중급"] --> G2["숙련"] --> G3["전문가"] --> G4["장인"] --> G5["마스터"] --> G6["각성"]
+</pre><div class="viz-cap">도식 5. 승급 라인 (각성 = 최종 단계)</div></div>
+      <table>
+        <tr><th>단계</th><th>조건</th><th>소모</th><th>결과</th><th>표시</th></tr>
+        <tr><td>초급 → 중급</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>승급서, 골드</td><td>등급/최대 레벨/효과 증가</td><td>승급 모달 2열 비교</td></tr>
+        <tr><td>중급 → 숙련</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>승급서, 골드</td><td>등급/최대 레벨/효과 증가</td><td>조건 체크리스트</td></tr>
+        <tr><td>숙련 → 전문가</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>승급서, 골드</td><td>상위 효과 적용</td><td>부족 조건 빨간색 표시</td></tr>
+        <tr><td>전문가 → 장인</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>상위 승급서, 골드</td><td>고레벨 구간 진입</td><td>버튼 활성/비활성</td></tr>
+        <tr><td>장인 → 마스터</td><td>현재 등급 최대 레벨, 동일 태그 총합 레벨</td><td>상위 재료, 골드</td><td>전설급 운용 구간</td><td>확인 팝업 권장</td></tr>
+        <tr><td>마스터 → 각성</td><td>승급 최종 조건 충족</td><td>각성 단계 재료, 골드</td><td>승급 라인의 최종 단계 도달</td><td>각성 탭 결과 비교</td></tr>
+      </table>
+      <h3>12.3 직업 레벨 / 마일스톤</h3>
+      <div class="viz"><div class="viz-tl" style="grid-template-columns:repeat(7,1fr)">
+        <div class="viz-ms"><div class="pt">1</div><div class="lab">시그니처<br><b>50중첩</b></div></div>
+        <div class="viz-ms"><div class="pt">100</div><div class="lab">몬스터 피해<br><b>+3%</b></div></div>
+        <div class="viz-ms"><div class="pt">200</div><div class="lab">공격력<br><b>+45</b></div></div>
+        <div class="viz-ms"><div class="pt">300</div><div class="lab">공격 속도<br><b>+6%</b></div></div>
+        <div class="viz-ms"><div class="pt">400</div><div class="lab">명중<br><b>+55</b></div></div>
+        <div class="viz-ms"><div class="pt">500</div><div class="lab">공격력+80<br><b>몬피+5%</b></div></div>
+        <div class="viz-ms"><div class="pt">600</div><div class="lab">20마리 처치<br><b>HP+500</b></div></div>
+      </div><div class="viz-cap">도식 6. 헌터 직업 마일스톤 (600 이후도 존재: 최대 HP +1500 등)</div></div>
+      <p>직업 레벨은 직업 정보의 장기 보상 기준이다. 구현 시에는 단일 경험치가 아니라 해당 직업과 연결된 어빌리티 레벨 합산값으로 관리하는 방식이 적합하다.</p>
+      <table>
+        <tr><th>구분</th><th>계산 기준</th><th>보상 방향</th><th>UI 표시</th></tr>
+        <tr><td>일반 직업</td><td>직업에 연결된 어빌리티 레벨 합산</td><td>특정 레벨 도달 시 직업 보너스, Passive, Active 확장</td><td>우측 직업 정보의 레벨 구간</td></tr>
+        <tr><td>특수 직업</td><td>특수 조건에 연결된 어빌리티 레벨 합산</td><td>더 촘촘한 단계별 보너스 또는 고유 보상</td><td>특수 직업 상세/태그 레벨 탭</td></tr>
+      </table>
+    </section>
+
+    <section id="points">
+      <h2>12-B. 어빌리티 포인트</h2>
+      <p>어빌리티가 승급으로 <b>마스터 등급 이상</b>이 되면 어빌리티 포인트를 획득한다. 포인트는 누적 스탯 보너스로 환산되며 PVP 보정 비중이 크다. 어빌리티 화면 "포인트" 탭에서 [활성 능력치 / 포인트 현황]으로 관리한다.</p>
+      <table>
+        <tr><th>구분</th><th>내용</th></tr>
+        <tr><td>획득 조건</td><td>마스터 등급 이상 어빌리티 보유. 없으면 0p ("마스터 등급 이상의 어빌리티가 없습니다")</td></tr>
+        <tr><td>보너스 1~12단계</td><td>1 공격력 +5 / 2 경직 적중 +5 / 3 PVP 스킬 명중 +1% / 4 최대 MP +100 / 5 스킬 MP 소모 -1% / 6 스태미나 회복량 +1 / 7 PVP 방어 관통 +6 / 8 상태이상 저항 +1% / 9 PVP 치명타 저항 +8 / 10 글로벌 쿨타임 감소 -0.02초 / 11 방어력 +5 / 12 경직 저항 +5 / 13단계 이후 [검증필요]</td></tr>
+        <tr><td>성격</td><td>PVP 보정(스킬 명중·치명타 저항·방어 관통 등) 비중이 큰 엔드게임 미세 스펙업 레이어</td></tr>
+        <tr><td>UI</td><td>포인트 탭, 우측 [활성 능력치 / 포인트 현황], 하단 "포인트 전체 획득" 버튼, 총합(p) 표기</td></tr>
+      </table>
+      <div class="note">[연결] 승급(마스터+) -&gt; 어빌리티 포인트 -&gt; 스탯/PVP 보정. 어빌리티 성장의 최종 단계가 포인트 스탯으로 환원되는 구조. 전체 포인트 보너스표는 [검증필요].</div>
+    </section>
+
+    <section id="reward">
+      <h2>13. 보상 / 경제 / 콘텐츠 연결</h2>
+      <p>어빌리티는 독립 재화가 아니라 로드나인의 자유 거래 경제 위에 얹혀 있다. 무한 수급이 가능한 <b>골드</b>가 기축 재화로 순환하고, 유료 재화 <b>다이아</b>와 플레이 파밍 성장 재화 <b>시간의 조각</b>이 그 위에서 움직인다. 운영사는 시간의 조각과 고가 다이아 묶음 상품을 직접 판매하지 않기로 해, 어빌리티 스펙을 현금으로 곧장 사는 경로를 제한했다. 따라서 어빌리티 경제의 축은 <b>"획득처 -&gt; 성장 재료 소모 -&gt; 유저 간 거래"</b>의 순환이다.</p>
+      <h3>13.1 어빌리티 재화/콘텐츠 연결</h3>
+      <table>
+        <tr><th>연결 항목</th><th>획득·소비 경로</th><th>플레이 영향</th><th>운영 리스크</th></tr>
+        <tr><td>어빌리티 획득</td><td>필드 드롭·보스전·연금술·레이드, 어빌리티북 상자(미션/이벤트 보상)</td><td>수집 동기 + 직업 조합 실험</td><td>희귀 어빌리티 획득처 과밀·체감 확률 불만</td></tr>
+        <tr><td>승급/각성 재료</td><td>등급별 승급서(일반→전설→마스터) + 골드 소모</td><td>단기 레벨업 이후 장기 목표 형성</td><td>승급서 수급이 막히면 무·소과금 성장 정체</td></tr>
+        <tr><td>시간의 조각</td><td>던전 파밍·희귀 등급↑ 아이템 분해로 얻는 소모성 성장 재화(직접 판매 제외)</td><td>성장 속도의 핵심 변수</td><td>파밍 의존도가 높아 투자 시간차가 곧 스펙차</td></tr>
+        <tr><td>거래소(유저 간)</td><td>원하는 태그/등급 어빌리티를 골드로 거래(어빌리티 포함 거래 품목)</td><td>빌드 실험 진입장벽 완화</td><td>특정 태그 가격 쏠림·시세 변동</td></tr>
+        <tr><td>성장 가속 이벤트/상자</td><td>'마녀의 상자' 등 상점 이벤트로 마스터 승급서 등 재료 우회 공급</td><td>복귀/신규 진입 완화</td><td>기존 유저와 성장 격차 체감, 이벤트 의존</td></tr>
+      </table>
+      <h3>13.2 어빌리티 재화 순환</h3>
+      <pre class="mermaid">
+flowchart LR
+    A[플레이<br/>드롭·보스·연금술·레이드] --> B[어빌리티 획득]
+    A --> C[골드 · 시간의 조각<br/>파밍 · 분해]
+    B --> D[거래소<br/>유저 간 거래]
+    C --> D
+    E[다이아<br/>유료 재화] --> D
+    C --> F[승급 · 각성 · 어빌리티 포인트]
+    D --> F
+    F --> G[전투력 · PVP 보정]
+</pre><div class="viz-cap">도식 10. 어빌리티 재화 순환 구조</div>
+    </section>
+
+    <section id="ui">
+      <h2>14. UI 구성</h2>
+      <h3>14.0 화면 와이어프레임</h3>
+      <p>어빌리티 화면 정의. 게임 리소스는 복제하지 않고 구조만 표현한다. 아래 8개 화면은 본 섹션 14.1~14.4 명세 표와 1:1로 연결된다.</p>
+      <div class="lnwire">
+
+    <section id="w-main">
+      <h2>1. 어빌리티 메인 화면</h2>
+      <p class="caption">좌측 어빌리티 목록(보유 + 미획득/잠금 전체 표시), 중앙 원형 편성 보드(직업 태그별 A/P 슬롯 + 하단 프리셋 슬롯), 우측 상세 정보 패널. 잠금 어빌리티도 클릭하면 우측에 해당 어빌리티 정보가 표시된다.</p>
+      <div class="screen">
+        <div class="topbar">
+          <span style="color:#a69d87">※ 어빌리티 화면 상단바에는 HP/MP가 없다</span>
+          <span>다이아 18,575 · 골드 428,161,674 · 어빌리티 · (?) · 나가기</span>
+        </div>
+        <div class="tabs">
+          <div class="tab active">어빌리티</div><div class="tab">직업 도감</div><div class="tab">포인트</div>
+          <div style="margin-left:auto;display:flex;gap:18px;align-items:end"><div class="tab active">직업 정보</div><div class="tab">태그 레벨</div></div>
+        </div>
+        <div class="ability-layout">
+          <aside class="left-list">
+            <h3>어빌리티 목록 <span style="font-size:12px;color:#a69d87">(보유 + 미획득/잠금 전체)</span></h3>
+            <div class="card-grid"><div class="ability-card"><span class="type">Active</span><div class="icon red">전</div><div class="card-name">전투 집중</div><div class="card-level">89/90</div></div><div class="ability-card equipped"><span class="label">E</span><span class="type">Passive</span><div class="icon red">정</div><div class="card-name">날카로운 무기</div><div class="card-level">83/90</div></div><div class="ability-card"><div class="icon blue">주</div><div class="card-name">어둠의 힘</div><div class="card-level">1/20</div></div><div class="ability-card equipped"><span class="label">E</span><span class="type">Active</span><div class="icon ">보</div><div class="card-name">어둠의 무기</div><div class="card-level">81/90</div></div><div class="ability-card"><div class="icon ">방</div><div class="card-name">갑옷 부식</div><div class="card-level">19/20</div></div><div class="ability-card"><div class="icon green">강</div><div class="card-name">예리한 공격</div><div class="card-level">61/80</div></div><div class="ability-card"><div class="icon red">전</div><div class="card-name">대지 충격</div><div class="card-level">1/20</div></div><div class="ability-card"><div class="icon ">보</div><div class="card-name">함정 투척</div><div class="card-level">40/40</div></div><div class="ability-card locked"><div class="icon red">전</div><div class="card-name">테레노스의 힘</div><div class="card-level">0/20</div><div class="lock">잠금</div></div><div class="ability-card locked"><div class="icon blue">주</div><div class="card-name">솟구치는 한기</div><div class="card-level">0/20</div><div class="lock">잠금</div></div><div class="ability-card locked"><div class="icon ">방</div><div class="card-name">무기 막기</div><div class="card-level">0/20</div><div class="lock">잠금</div></div><div class="ability-card locked"><div class="icon ">재</div><div class="card-name">구사일생</div><div class="card-level">0/20</div><div class="lock">잠금</div></div></div>
+            <div class="bottom-hint">잠금(미획득) 카드도 목록에 표시되며, 클릭 시 우측 패널에 효과·승급 정보가 표시된다. 하단 [필터 · 태그 필터 · 전체 / 즐겨찾기]</div>
+          </aside>
+          <div class="center-board" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:18px 16px">
+            <div style="position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle, rgba(85,214,202,.12), transparent 62%);border:1px solid rgba(85,214,202,.25);padding:24px 16px">
+              <div class="equip-list" style="width:300px"><div class="equip-row" style="grid-template-columns:96px 1fr 96px"><div class="equip-slot" style="min-height:66px;flex-direction:column;gap:1px;padding:4px;display:flex;align-items:center;justify-content:center"><span class="slot-type">A</span><div class="icon " style="width:26px;height:26px;margin:0">보</div><div style="font-size:10px;color:#e8ddc9;line-height:1.15;text-align:center">어둠의무기<br><span style="color:#ddd0a7">81/90</span></div></div><div><div class="tag-name">보조</div><div class="tag-sub">A · P</div></div><div class="equip-slot" style="min-height:66px;flex-direction:column;gap:1px;padding:4px;display:flex;align-items:center;justify-content:center"><span class="slot-type">P</span><div class="icon " style="width:26px;height:26px;margin:0">보</div><div style="font-size:10px;color:#e8ddc9;line-height:1.15;text-align:center">신중한공격<br><span style="color:#ddd0a7">64/80</span></div></div></div><div class="equip-row" style="grid-template-columns:96px 1fr 96px"><div class="equip-slot" style="min-height:66px;flex-direction:column;gap:1px;padding:4px;display:flex;align-items:center;justify-content:center"><span class="slot-type">A</span><div class="icon red" style="width:26px;height:26px;margin:0">정</div><div style="font-size:10px;color:#e8ddc9;line-height:1.15;text-align:center">초감각<br><span style="color:#ddd0a7">66/80</span></div></div><div><div class="tag-name">정찰</div><div class="tag-sub">A · P</div></div><div class="equip-slot" style="min-height:66px;flex-direction:column;gap:1px;padding:4px;display:flex;align-items:center;justify-content:center"><span class="slot-type">P</span><div class="icon red" style="width:26px;height:26px;margin:0">정</div><div style="font-size:10px;color:#e8ddc9;line-height:1.15;text-align:center">날카로운무기<br><span style="color:#ddd0a7">83/90</span></div></div></div><div class="equip-row" style="grid-template-columns:96px 1fr 96px"><div class="equip-slot" style="min-height:66px;flex-direction:column;gap:1px;padding:4px;display:flex;align-items:center;justify-content:center"><span class="slot-type">A</span><div class="icon " style="width:26px;height:26px;margin:0">활</div><div style="font-size:10px;color:#e8ddc9;line-height:1.15;text-align:center">생기흡수<br><span style="color:#ddd0a7">83/90</span></div></div><div><div class="tag-name">활력</div><div class="tag-sub">A · P</div></div><div class="equip-slot" style="min-height:66px;flex-direction:column;gap:1px;padding:4px;display:flex;align-items:center;justify-content:center"><span class="slot-type">P</span><div class="icon " style="width:26px;height:26px;margin:0">활</div><div style="font-size:10px;color:#e8ddc9;line-height:1.15;text-align:center">강화회복물약<br><span style="color:#ddd0a7">77/80</span></div></div></div><div class="equip-row" style="grid-template-columns:96px 1fr 96px"><div class="equip-slot locked" style="min-height:66px;flex-direction:column;gap:2px;padding:4px"><span class="slot-type">A</span><div style="color:#c99;font-size:12px">잠금</div></div><div><div class="tag-name" style="color:#9aa4c0">개방 필요</div><div class="tag-sub">조건 미충족</div></div><div class="equip-slot locked" style="min-height:66px;flex-direction:column;gap:2px;padding:4px"><span class="slot-type">P</span><div style="color:#c99;font-size:12px">잠금</div></div></div></div>
+            </div>
+            <div class="unlock" style="width:300px"><div class="button">개방</div><div class="button">개방</div></div>
+            <div style="width:300px;border-top:1px solid #403a2b;padding-top:10px">
+          <div style="color:#a69d87;font-size:12px;margin-bottom:6px;text-align:center">어빌리티 프리셋 (현재 편성 저장 / 슬롯 전환)</div>
+          <div style="display:flex;gap:10px;justify-content:center;align-items:center">
+            <div style="width:46px;height:46px;border-radius:50%;border:2px solid #f2df91;background:#5b4b2d;color:#fff1ba;display:grid;place-items:center;font-weight:900">Ⅰ</div>
+            <div style="width:46px;height:46px;border-radius:50%;border:1px solid #6a5735;background:#181a16;color:#e5d38c;display:grid;place-items:center;font-weight:900">Ⅱ</div>
+            <div style="width:46px;height:46px;border-radius:50%;border:1px solid #69363c;background:rgba(72,24,28,.55);color:#c99;display:grid;place-items:center">잠금</div>
+            <div style="width:46px;height:46px;border-radius:50%;border:1px solid #69363c;background:rgba(72,24,28,.55);color:#c99;display:grid;place-items:center">잠금</div>
+          </div>
+        </div>
+          </div>
+          <aside class="right-info">
+            <div class="right-card">
+              <h3>상세 정보</h3>
+              <div class="job-title">헌터</div>
+              <div class="job-sub">레벨 454</div>
+              <div class="tag-icons">
+                <div class="tag-token"><div class="icon">활</div>활력</div>
+                <div class="tag-token"><div class="icon red">정</div>정찰</div>
+                <div class="tag-token"><div class="icon">보</div>보조</div>
+              </div>
+              <p style="color:#cfc4a3;font-size:12px;margin:8px 0">몬스터 토벌에 전념하여 점차 몬스터에게 강한 피해를 입힌다. 단, 몬스터에게 받는 피해도 함께 증가.</p>
+              <div class="bonus-list">
+                <div class="bonus"><div class="badge">1</div><div>몬스터 처치 시 100% 확률로<br><strong>대상 피해 + 피격 피해 동시 증가 (50중첩)</strong></div></div>
+                <div class="bonus"><div class="badge">100</div><div>몬스터 대상 피해 <strong>+3%</strong></div></div>
+                <div class="bonus"><div class="badge">200</div><div>공격력 <strong>+45</strong></div></div>
+                <div class="bonus"><div class="badge">300</div><div>공격 속도 <strong>+6%</strong></div></div>
+                <div class="bonus"><div class="badge">400</div><div>명중 <strong>+55</strong></div></div>
+                <div class="bonus"><div class="badge">500</div><div>공격력 +80 · 몬스터 대상 피해 <strong>+5%</strong></div></div>
+                <div class="bonus"><div class="badge">600</div><div>몬스터 20마리 처치 시 <strong>HP +500</strong></div></div>
+                <div class="bonus"><div class="badge" style="font-size:11px">600+</div><div>최대 HP <strong>+1500</strong> 등</div></div>
+              </div>
+              <div style="text-align:right;color:#a69d87;font-size:12px;margin-top:10px">즐겨찾기 5 / 15</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="w-collection">
+      <h2>2. 직업 도감 화면</h2>
+      <p class="caption">전체 직업 139종을 직업명 + 3태그 조합으로 표시. 우측 원형 수집률 게이지. 미보유 직업은 태그가 ??? 로 가려진다.</p>
+      <div class="screen">
+        <div class="topbar"><span>직업 도감 · 139종</span><span>다이아 10,075 · 골드 413,310,421 · 어빌리티</span></div>
+        <div class="tabs"><div class="tab">어빌리티</div><div class="tab active">직업 도감</div><div class="tab">포인트</div></div>
+        <div style="display:grid;grid-template-columns:1fr 300px;height:600px">
+          <div class="left-list" style="overflow:auto;border-right:1px solid #303328">
+            <h3>직업 목록 (예시 · 전체 139종)</h3>
+            <div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #2a2c24;padding:10px 6px">
+              <span style="color:#e5d8a9;font-weight:700;width:120px">궁수</span>
+              <div class="tag-icons" style="border:none;padding:0;gap:16px">
+                <div class="tag-token"><div class="icon">보</div>보조</div>
+                <div class="tag-token"><div class="icon red">정</div>정찰</div>
+                <div class="tag-token"><div class="icon">방</div>방어</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #2a2c24;padding:10px 6px">
+              <span style="color:#e5d8a9;font-weight:700;width:120px">모험가</span>
+              <div class="tag-icons" style="border:none;padding:0;gap:16px">
+                <div class="tag-token"><div class="icon red">전</div>전투</div>
+                <div class="tag-token"><div class="icon red">정</div>정찰</div>
+                <div class="tag-token"><div class="icon blue">주</div>주문</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #2a2c24;padding:10px 6px">
+              <span style="color:#e5d8a9;font-weight:700;width:120px">알케미스트</span>
+              <div class="tag-icons" style="border:none;padding:0;gap:16px">
+                <div class="tag-token"><div class="icon">재</div>재주</div>
+                <div class="tag-token"><div class="icon green">강</div>강화</div>
+                <div class="tag-token"><div class="icon">보</div>보조</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #2a2c24;padding:10px 6px;opacity:.6">
+              <span style="color:#bdb4a0;font-weight:700;width:120px">운명의 개척자</span>
+              <div class="tag-icons" style="border:none;padding:0;gap:16px">
+                <div class="tag-token"><div class="icon" style="opacity:.4">?</div>???</div>
+                <div class="tag-token"><div class="icon" style="opacity:.4">?</div>???</div>
+                <div class="tag-token"><div class="icon" style="opacity:.4">?</div>???</div>
+                <div class="tag-token"><div class="icon" style="opacity:.4">?</div>???</div>
+              </div>
+            </div>
+            <div class="bottom-hint" style="position:static;margin-top:14px">직업은 3태그 구성(궁수·모험가·헌터 등). 전체 139종 조합표는 도감 전수 캡처 후 부록으로 관리.</div>
+          </div>
+          <aside class="right-info">
+            <div class="right-card" style="text-align:center">
+              <h3>직업 수집률</h3>
+              <div style="width:150px;height:150px;border-radius:50%;border:7px solid #2b2e2b;border-top-color:#55d6ca;border-right-color:#55d6ca;margin:24px auto;display:grid;place-items:center">
+                <div><div style="font-size:32px;color:#55d6ca;font-weight:800">6%</div><div style="color:#a69d87">9 / 139</div></div>
+              </div>
+              <p style="color:#a69d87;font-size:12px">특수·히든 직업(예: PlayerKill 계열)은 태그 슬롯 6개로 더 많음.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="w-points-screen">
+      <h2>2-B. 포인트 화면</h2>
+      <p class="caption">마스터 등급 이상 어빌리티에서 어빌리티 포인트를 획득하고, 누적 포인트로 스탯/PVP 보정을 받는 화면. 좌측은 포인트를 제공하는 마스터+ 어빌리티 그리드(각 카드 우측 상단 보유 포인트), 우측은 포인트 단계별 보너스 목록. 미획득 시 하단 [포인트 전체 획득] 버튼으로 일괄 수령.</p>
+      <div class="screen">
+        <div class="topbar"><span>어빌리티 포인트</span><span>다이아 95,725 · 골드 89,258,410 · 어빌리티</span></div>
+        <div class="tabs"><div class="tab">어빌리티</div><div class="tab">직업 도감</div><div class="tab active">포인트</div>
+          <div style="margin-left:auto;display:flex;gap:18px;align-items:end"><div class="tab">활성 능력치</div><div class="tab active">포인트 현황</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 330px;height:600px">
+          <div class="left-list" style="border-right:1px solid #303328">
+            <h3>포인트 제공 어빌리티 <span style="font-size:12px;color:#a69d87">(마스터 등급 이상)</span></h3>
+            <div class="card-grid"><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon red">전</div><div class="card-name">무기 연마</div><div class="card-level">100/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon red">전</div><div class="card-name">대지 충격</div><div class="card-level">100/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon red">정</div><div class="card-name">전투 집중</div><div class="card-level">104/120</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon red">정</div><div class="card-name">날카로운 무기</div><div class="card-level">140/140</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon blue">주</div><div class="card-name">어둠의 힘</div><div class="card-level">100/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon blue">주</div><div class="card-name">솟구치는 한기</div><div class="card-level">99/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon blue">주</div><div class="card-name">칼라온의 통찰</div><div class="card-level">100/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon ">방</div><div class="card-name">무기 막기</div><div class="card-level">117/120</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon ">방</div><div class="card-name">보호막 생성</div><div class="card-level">109/120</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon ">방</div><div class="card-name">결계 형성</div><div class="card-level">100/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon ">보</div><div class="card-name">어둠의 무기</div><div class="card-level">100/100</div></div><div class="ability-card"><span class="label">E</span><span class="type" style="color:#8fb96f">0p</span><div class="icon ">활</div><div class="card-name">빛의 무기</div><div class="card-level">100/100</div></div></div>
+          </div>
+          <aside class="right-info">
+            <div class="right-card">
+              <h3>어빌리티 포인트</h3>
+              <div style="margin-top:6px"><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">1</span><span style="color:#d9c98e;font-size:13px">공격력 +5</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">2</span><span style="color:#d9c98e;font-size:13px">경직 적중 +5</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">3</span><span style="color:#d9c98e;font-size:13px">PVP 스킬 명중 +1%</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">4</span><span style="color:#d9c98e;font-size:13px">최대 MP +100</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">5</span><span style="color:#d9c98e;font-size:13px">스킬 MP 소모 -1%</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">6</span><span style="color:#d9c98e;font-size:13px">스태미나 회복량 +1</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">7</span><span style="color:#d9c98e;font-size:13px">PVP 방어 관통 +6</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">8</span><span style="color:#d9c98e;font-size:13px">상태이상 저항 +1%</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">9</span><span style="color:#d9c98e;font-size:13px">PVP 치명타 저항 +8</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">10</span><span style="color:#d9c98e;font-size:13px">글로벌 쿨타임 감소 -0.02초</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">11</span><span style="color:#d9c98e;font-size:13px">방어력 +5</span></div><div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #2f3028;padding:6px 2px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #55513c;color:#e8d48c;display:grid;place-items:center;font-size:11px;flex:0 0 auto">12</span><span style="color:#d9c98e;font-size:13px">경직 저항 +5</span></div></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #403a2b;margin-top:10px;padding-top:8px"><span>총합</span><b style="color:#e8d48c">0p</b></div>
+              <div class="button primary" style="margin-top:8px">포인트 전체 획득</div>
+              <div style="color:#a69d87;font-size:11px;margin-top:8px">13단계 이후 보너스는 도감 전수 캡처 후 부록으로 관리 (검증필요)</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="w-filter-popup">
+      <h2>2-C. 태그 / 직업 필터 팝업</h2>
+      <p class="caption">어빌리티 목록을 8태그 또는 직업 기준으로 필터링. 태그 8종 전부 노출 확인.</p>
+      <div class="screen modal-screen">
+        <div class="dim-bg"></div>
+        <div class="modal" style="width:min(640px,92%)">
+          <div class="modal-title">필터</div>
+          <div class="grade-tabs"><span class="active">태그 필터</span><span>직업 필터</span></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0"><div class="chip" style="text-align:center;padding:10px">전투</div><div class="chip" style="text-align:center;padding:10px">정찰</div><div class="chip" style="text-align:center;padding:10px">주문</div><div class="chip" style="text-align:center;padding:10px">방어</div><div class="chip" style="text-align:center;padding:10px">강화</div><div class="chip" style="text-align:center;padding:10px">보조</div><div class="chip" style="text-align:center;padding:10px">활력</div><div class="chip" style="text-align:center;padding:10px">재주</div></div>
+          <div style="display:flex;justify-content:flex-end"><div class="button">전체 해제</div></div>
+          <div class="button primary" style="margin-top:14px">확인</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="w-detail">
+      <h2>3. 어빌리티 상세 팝업</h2>
+      <p class="caption">카드 또는 편성 위치 클릭 시 노출. Active/Passive, 레벨업 조건, HUD 연결 여부를 확인한다.</p>
+      <div class="screen modal-screen">
+        <div class="dim-bg"></div>
+        <div class="modal">
+          <div class="modal-title">어둠의 무기</div>
+          <div class="detail-grid">
+            <div class="big-card">
+              <div>
+                <div class="icon">보</div>
+                <h3>보조 · 초급</h3>
+                <p>9 / 20 (62%)</p>
+                <div class="button primary">승급 가능 여부 확인</div>
+              </div>
+            </div>
+            <div>
+              <div class="spec-table">
+                <div class="spec-row"><b>태그</b><span>보조</span></div>
+                <div class="spec-row"><b>등급</b><span>초급</span></div>
+                <div class="spec-row"><b>레벨</b><span>9 / 20</span></div>
+                <div class="spec-row"><b>레벨업 조건</b><span>Active 어빌리티 사용 시 일정 확률로 동일 태그 경험치 획득</span></div>
+              </div>
+              <div class="effect-block">
+                <div class="effect-title">Active</div>
+                <p>재사용 대기시간 55초. 5초 동안 기본 공격이 혼합 피해로 변경됩니다.</p>
+                <p>기본 공격 변경 태그 어빌리티는 재사용 대기시간을 공유합니다.</p>
+              </div>
+              <div class="effect-block">
+                <div class="effect-title">Passive</div>
+                <p>회피 +45</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="w-promote">
+      <h2>4. 어빌리티 승급 팝업</h2>
+      <p class="caption">각성은 별도 시스템이 아니라 승급 단계의 최종 탭으로 표현한다.</p>
+      <div class="screen modal-screen">
+        <div class="dim-bg"></div>
+        <div class="modal">
+          <div class="modal-title">어빌리티 승급</div>
+          <div class="grade-tabs">
+            <span>초급</span><span class="active">중급</span><span>숙련</span><span>전문가</span><span>장인</span><span>마스터</span><span>각성</span>
+          </div>
+          <div class="promotion-grid">
+            <div class="compare">
+              <h3>현재 단계 · 초급</h3>
+              <div class="big-card"><div><div class="icon">보</div><h3>어둠의 무기: 초급</h3><p>최대 레벨 20</p><p>회피 +45</p></div></div>
+            </div>
+            <div class="compare">
+              <h3>다음 단계 · 중급</h3>
+              <div class="big-card"><div><div class="icon">보</div><h3>어둠의 무기: 중급</h3><p>최대 레벨 40</p><p>회피 +60</p></div></div>
+            </div>
+          </div>
+          <div class="reqs">
+            <div class="req"><span>레벨 20 달성</span><b class="no">13 / 20</b></div>
+            <div class="req"><span>보조 태그 총합 레벨 30</span><b class="no">17 / 30</b></div>
+            <div class="req"><span>승급서</span><b class="ok">보유</b></div>
+            <div class="req"><span>골드 10,000</span><b class="ok">보유</b></div>
+          </div>
+          <div class="button" style="margin-top:14px">승급 조건 미충족</div>
+        </div>
+      </div>
+    </section>
+
+        <section id="w-hud">
+      <h2>5. 전투 HUD 연동</h2>
+      <p class="caption">Active 어빌리티는 우측 하단 스킬 클러스터에 노출된다. 사용 판정 후 일정 확률로 동일 태그 경험치 처리를 수행한다.</p>
+      <div class="screen hud-screen">
+        <div class="terrain"></div>
+        <div class="hud-top-left">
+          <div class="bar"><span style="width:78%"></span></div>
+          <div class="bar mp"><span style="width:42%"></span></div>
+        </div>
+        <div class="hud-buffs">
+          <div class="buff">보</div><div class="buff">정</div><div class="buff">방</div><div class="buff">A</div><div class="buff">P</div><div class="buff">EXP</div>
+        </div>
+        <div class="hud-quest">
+          <div class="quest"><b>5장. 소실된 기억</b><br>거친 주먹단 저격수 처치 35/50</div>
+          <div class="quest"><b>아이템 제작 시도</b><br>제작 8/20</div>
+          <div class="quest"><b>하얀 거짓말</b><br>주인 잃은 가방 확인 0/1</div>
+        </div>
+        <div class="hud-bottom">
+          <div class="hotkey">P1<span class="num">1</span></div>
+          <div class="hotkey">물약<span class="num">R</span></div>
+          <div class="hotkey">9s<span class="num">2</span></div>
+          <div class="hotkey">0.4<span class="num">3</span></div>
+          <div class="hotkey">14s<span class="num">4</span></div>
+        </div>
+        <div class="auto">AUTO</div>
+        <div class="hud-skills">
+          <div class="skill">F1</div>
+          <div class="skill cool">F2</div>
+          <div class="skill cool">F3</div>
+          <div class="skill">Ⅰ</div>
+          <div class="skill">Ⅱ</div>
+          <div class="skill">Ⅳ</div>
+        </div>
+        <div class="callout hud">어빌리티 Active 슬롯<br>쿨타임/자동 사용/레벨업 조건 검사</div>
+      </div>
+    </section>
+  
+      </div>
+
+      <h3>14.1 어빌리티 메인 화면</h3>
+      <p class="note">메인 화면 시각 와이어프레임은 14.0 갤러리(1. 어빌리티 메인 화면)를 참조한다.</p>
+      <h3>14.2 장착 어빌리티 상세 팝업</h3>
+      <table>
+        <tr><th>영역</th><th>표시 정보</th><th>상태</th><th>동작</th></tr>
+        <tr><td>헤더</td><td>아이콘, 이름, 닫기 버튼</td><td>선택 어빌리티 기준</td><td>닫기 또는 ESC</td></tr>
+        <tr><td>기본 정보</td><td>태그, 등급, 레벨, 경험치 진행도</td><td>현재 값 표시</td><td>값 변경 없음</td></tr>
+        <tr><td>Active/Passive</td><td>효과 설명, 재사용 대기시간, 쿨타임 공유 문구</td><td>타입별 표시 분기</td><td>Active는 HUD 연결 정보 표시</td></tr>
+        <tr><td>장착 상태</td><td>장착 중이면 해제 버튼 표시</td><td>전투 중 비활성</td><td>해제 시 편성/직업/HUD 재계산</td></tr>
+      </table>
+
+      <h3>14.3 승급 모달</h3>
+      <table>
+        <tr><th>컴포넌트</th><th>내용</th><th>상태</th><th>검증</th></tr>
+        <tr><td>등급 탭</td><td>초급, 중급, 숙련, 전문가, 장인, 마스터, 각성</td><td>현재 단계/다음 단계 강조</td><td>각성은 승급 최종 탭</td></tr>
+        <tr><td>좌측 카드</td><td>현재 등급 효과, 레벨, Active/Passive 정보</td><td>현재 상태</td><td>선택 어빌리티와 일치</td></tr>
+        <tr><td>우측 카드</td><td>다음 등급 효과, 최대 레벨, 수치 증가</td><td>미리보기</td><td>운영 데이터 기준</td></tr>
+        <tr><td>필요 조건</td><td>현재 레벨, 동일 태그 총합 레벨, 재료, 골드</td><td>충족/미충족 체크</td><td>부족 항목별 문구</td></tr>
+        <tr><td>승급 버튼</td><td>승급 실행</td><td>조건 충족 시 활성</td><td>중복 클릭 방지</td></tr>
+      </table>
+
+      <h3>14.4 전투 HUD</h3>
+      <p>장착된 Active 어빌리티는 메인 HUD 우측 하단 스킬 클러스터에 스킬처럼 표시된다. Passive 어빌리티는 HUD 사용 버튼으로 표시하지 않는다.</p>
+      <div class="wire">
+        <div class="wire-title">HUD 우측 하단 스킬 클러스터 예시</div>
+        <div class="hud">
+          <div class="skill">0.4<br><small>F1</small></div>
+          <div class="skill">25s<br><small>F2</small></div>
+          <div class="skill">26s<br><small>F3</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2>15. User Flow / System Flow</h2>
+      <h3>15.1 어빌리티 장착 Flow</h3>
+      <div class="viz"><pre class="mermaid">
+sequenceDiagram
+    participant U as 유저
+    participant C as 클라이언트
+    participant S as 서버
+    U->>C: 어빌리티 장착
+    C->>S: Equip 요청
+    S->>S: 태그 집계 + 직업 판정
+    S-->>C: equip / job / hud 반환
+    C-->>U: 보드·직업정보·HUD 갱신
+</pre><div class="viz-cap">도식 7. 장착 → 직업판정 → HUD 시퀀스</div></div>
+      <table>
+        <tr><th>단계</th><th>User</th><th>Client</th><th>Server</th><th>Result</th></tr>
+        <tr><td>1</td><td>빈 슬롯 또는 교체 슬롯 선택</td><td>선택 상태 표시</td><td>-</td><td>장착 대상 슬롯 지정</td></tr>
+        <tr><td>2</td><td>어빌리티 카드 선택</td><td>장착 가능 여부 1차 검사</td><td>보유/잠금/전투 상태 검증</td><td>성공 또는 실패 사유 반환</td></tr>
+        <tr><td>3</td><td>장착 확인</td><td>Equip 요청</td><td>Equip_State 저장, 태그/직업 재계산</td><td>새 편성 반환</td></tr>
+        <tr><td>4</td><td>결과 확인</td><td>중앙 슬롯, 직업 정보, HUD 갱신</td><td>-</td><td>빌드 반영 완료</td></tr>
+      </table>
+      <h3>15.2 승급 Flow</h3>
+      <div class="flow">
+        <div class="node"><b>상세 팝업</b><small>승급 버튼 선택</small></div>
+        <div class="node"><b>승급 모달</b><small>현재/다음 단계 비교</small></div>
+        <div class="node"><b>조건 검사</b><small>레벨/태그/재료/골드</small></div>
+        <div class="node"><b>서버 검증</b><small>중복 요청 방지</small></div>
+        <div class="node"><b>결과 반영</b><small>등급/효과/최대 레벨 갱신</small></div>
+      </div>
+      <h3>15.3 Active 사용/레벨업 Flow</h3>
+      <table>
+        <tr><th>단계</th><th>처리</th><th>결과</th></tr>
+        <tr><td>1</td><td>HUD에서 Active 어빌리티 사용 입력</td><td>사용 가능 상태 검사</td></tr>
+        <tr><td>2</td><td>전투 효과 적용 및 쿨타임 시작</td><td>전투 로그/피해/버프 표시</td></tr>
+        <tr><td>3</td><td>동일 태그 어빌리티 성장 판정</td><td>경험치 획득 시 레벨/게이지 갱신</td></tr>
+        <tr><td>4</td><td>레벨업 또는 승급 가능 상태 도달</td><td>어빌리티 화면에서 승급 가능 표시</td></tr>
+      </table>
+    </section>
+
+    <section id="client-server">
+      <h2>16. 서버 / 클라이언트 처리 원칙</h2>
+      <table>
+        <tr><th>처리 항목</th><th>Client</th><th>Server</th><th>동기화/로그</th></tr>
+        <tr><td>목록 표시</td><td>정렬, 필터, 선택 상태 표시</td><td>보유/잠금/레벨 원본 제공</td><td>진입 시 전체 동기화</td></tr>
+        <tr><td>장착/해제</td><td>입력, 미리보기, 로딩 처리</td><td>최종 권한 검증과 저장</td><td>성공 후 Equip_State 갱신 로그</td></tr>
+        <tr><td>직업 판정</td><td>서버 결과 표시, 미리보기 가능</td><td>최종 job_id 산출</td><td>판정 결과와 태그 집계 함께 반환</td></tr>
+        <tr><td>승급</td><td>조건 표시, 버튼 상태</td><td>재료/골드 차감, 등급 갱신</td><td>트랜잭션 로그 필수</td></tr>
+        <tr><td>HUD 사용</td><td>아이콘, 쿨타임, 입력 처리</td><td>효과 적용, 성장 판정</td><td>전투 로그와 성장 로그 분리</td></tr>
+        <tr><td>프리셋</td><td>프리셋 선택/이름/슬롯 표시</td><td>저장/불러오기/유효성 검사</td><td>프리셋 버전 관리</td></tr>
+      </table>
+    </section>
+
+    <section id="data">
+      <h2>17. 데이터 명세</h2>
+      <div class="viz"><pre class="mermaid">
+erDiagram
+    ABILITY_MASTER ||--o{ ABILITY_OWNED : "정의"
+    ABILITY_OWNED ||--o{ ABILITY_EQUIP : "장착"
+    ABILITY_MASTER ||--o{ ABILITY_PROMOTION : "승급조건"
+    ABILITY_MASTER ||--o{ ABILITY_EFFECT : "효과"
+    ABILITY_EQUIP }o--|| JOB_RULE : "직업판정"
+    JOB_RULE ||--o{ JOB_MILESTONE : "마일스톤"
+    ABILITY_EQUIP ||--o{ ABILITY_PRESET : "프리셋"
+</pre><div class="viz-cap">도식 8. 데이터 테이블 참조 관계 (ERD)</div></div>
+      <table>
+        <tr><th>테이블</th><th>필드</th><th>타입</th><th>설명</th></tr>
+        <tr><td rowspan="6"><b>Ability_Master</b><br><span style="font-size:11px;color:#a69d87">기획/서버</span></td><td><code>ability_id</code></td><td>INT (PK)</td><td>어빌리티 고유 ID</td></tr>
+        <tr><td><code>name</code></td><td>VARCHAR</td><td>어빌리티 이름</td></tr>
+        <tr><td><code>tag_id</code></td><td>INT (FK)</td><td>직업 태그(전투·정찰·주문·방어·강화·보조·활력·재주)</td></tr>
+        <tr><td><code>type</code></td><td>ENUM(Active/Passive)</td><td>사용 방식</td></tr>
+        <tr><td><code>grade_group</code></td><td>ENUM</td><td>등급 계열(일반~전설·마스터)</td></tr>
+        <tr><td><code>base_effect_id</code></td><td>INT (FK)</td><td>기본 효과 참조</td></tr>
+        <tr><td rowspan="8"><b>Ability_Owned</b><br><span style="font-size:11px;color:#a69d87">서버</span></td><td><code>account_id</code></td><td>BIGINT (FK)</td><td>계정 식별자</td></tr>
+        <tr><td><code>character_id</code></td><td>BIGINT (FK)</td><td>캐릭터 식별자</td></tr>
+        <tr><td><code>ability_id</code></td><td>INT (FK)</td><td>보유 어빌리티</td></tr>
+        <tr><td><code>grade</code></td><td>ENUM</td><td>현재 등급</td></tr>
+        <tr><td><code>level</code></td><td>SMALLINT</td><td>현재 레벨</td></tr>
+        <tr><td><code>exp</code></td><td>INT</td><td>누적 경험치</td></tr>
+        <tr><td><code>locked</code></td><td>BOOL</td><td>잠금(미해금) 여부</td></tr>
+        <tr><td><code>favorite</code></td><td>BOOL</td><td>즐겨찾기 등록 여부</td></tr>
+        <tr><td rowspan="4"><b>Ability_Equip</b><br><span style="font-size:11px;color:#a69d87">서버</span></td><td><code>character_id</code></td><td>BIGINT (FK)</td><td>캐릭터 식별자</td></tr>
+        <tr><td><code>slot_id</code></td><td>INT</td><td>보드 슬롯(태그 행 × A/P)</td></tr>
+        <tr><td><code>ability_id</code></td><td>INT (FK)</td><td>장착 어빌리티</td></tr>
+        <tr><td><code>equip_order</code></td><td>TINYINT</td><td>슬롯 정렬 순서</td></tr>
+        <tr><td rowspan="6"><b>Ability_Promotion</b><br><span style="font-size:11px;color:#a69d87">기획/서버</span></td><td><code>from_grade</code></td><td>ENUM</td><td>승급 전 등급</td></tr>
+        <tr><td><code>to_grade</code></td><td>ENUM</td><td>승급 후 등급(각성 포함)</td></tr>
+        <tr><td><code>required_level</code></td><td>SMALLINT</td><td>요구 어빌리티 레벨</td></tr>
+        <tr><td><code>required_tag_level</code></td><td>SMALLINT</td><td>요구 태그 총합 레벨</td></tr>
+        <tr><td><code>item_id</code></td><td>INT (FK)</td><td>소모 아이템(승급서 등)</td></tr>
+        <tr><td><code>gold</code></td><td>INT</td><td>소모 골드</td></tr>
+        <tr><td rowspan="6"><b>Ability_Effect</b><br><span style="font-size:11px;color:#a69d87">전투/서버</span></td><td><code>effect_id</code></td><td>INT (PK)</td><td>효과 고유 ID</td></tr>
+        <tr><td><code>type</code></td><td>ENUM</td><td>효과 유형(피해·버프·스탯 등)</td></tr>
+        <tr><td><code>target</code></td><td>ENUM</td><td>대상(자신·적·광역)</td></tr>
+        <tr><td><code>value</code></td><td>FLOAT</td><td>효과 수치</td></tr>
+        <tr><td><code>duration</code></td><td>FLOAT</td><td>지속 시간(초, Passive는 0)</td></tr>
+        <tr><td><code>cooldown_group</code></td><td>INT</td><td>쿨타임 공유 그룹</td></tr>
+        <tr><td rowspan="5"><b>Job_Rule</b><br><span style="font-size:11px;color:#a69d87">기획/서버</span></td><td><code>job_id</code></td><td>INT (PK)</td><td>직업 고유 ID</td></tr>
+        <tr><td><code>required_tags</code></td><td>JSON/ARRAY</td><td>요구 태그 조합(일반=3태그)</td></tr>
+        <tr><td><code>required_abilities</code></td><td>JSON/ARRAY</td><td>특수·히든 요구 어빌리티</td></tr>
+        <tr><td><code>priority</code></td><td>TINYINT</td><td>판정 우선순위(특수>일반)</td></tr>
+        <tr><td><code>job_type</code></td><td>ENUM</td><td>일반·히든·각성</td></tr>
+        <tr><td rowspan="4"><b>Job_Milestone</b><br><span style="font-size:11px;color:#a69d87">기획/서버</span></td><td><code>job_id</code></td><td>INT (FK)</td><td>대상 직업</td></tr>
+        <tr><td><code>level_value</code></td><td>SMALLINT</td><td>마일스톤 레벨(100·200···800)</td></tr>
+        <tr><td><code>reward_effect_id</code></td><td>INT (FK)</td><td>마일스톤 보상 효과</td></tr>
+        <tr><td><code>display_order</code></td><td>TINYINT</td><td>표시 순서</td></tr>
+        <tr><td rowspan="5"><b>Ability_Preset</b><br><span style="font-size:11px;color:#a69d87">서버</span></td><td><code>preset_id</code></td><td>INT (PK)</td><td>프리셋 고유 ID</td></tr>
+        <tr><td><code>name</code></td><td>VARCHAR</td><td>프리셋 이름</td></tr>
+        <tr><td><code>equip_slots</code></td><td>JSON</td><td>장착 슬롯 구성</td></tr>
+        <tr><td><code>hud_slots</code></td><td>JSON</td><td>HUD 배치 구성</td></tr>
+        <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>최종 수정 시각</td></tr>
+      </table>
+    </section>
+
+    <section id="api">
+      <h2>18. API / 이벤트 / 상태값 명세</h2>
+      <h3>18.1 API</h3>
+      <table>
+        <tr><th>API</th><th>Trigger</th><th>Request</th><th>Response</th><th>Error</th></tr>
+        <tr><td>Ability.List</td><td>어빌리티 화면 진입</td><td>character_id</td><td>보유 목록, 장착 상태, 직업 정보</td><td>데이터 조회 실패</td></tr>
+        <tr><td>Ability.Detail</td><td>카드/슬롯 선택</td><td>ability_id</td><td>상세 효과, 성장, 승급 가능 여부</td><td>미보유/삭제된 어빌리티</td></tr>
+        <tr><td>Ability.Equip</td><td>장착/교체</td><td>slot_id, ability_id</td><td>equip_state, tag_summary, job_state, hud_state</td><td>전투 중, 잠금, 미보유</td></tr>
+        <tr><td>Ability.Unequip</td><td>해제</td><td>slot_id</td><td>equip_state, tag_summary, job_state, hud_state</td><td>전투 중, 빈 슬롯</td></tr>
+        <tr><td>Ability.Promote</td><td>승급 실행</td><td>ability_id, target_grade</td><td>grade, level_cap, consumed_items, job_state</td><td>조건 부족, 재화 부족, 중복 요청</td></tr>
+        <tr><td>Ability.PresetSave</td><td>프리셋 저장</td><td>preset_id, equip_slots, hud_slots</td><td>preset_state</td><td>슬롯 유효성 실패</td></tr>
+        <tr><td>Ability.PresetLoad</td><td>프리셋 적용</td><td>preset_id</td><td>equip_state, job_state, hud_state</td><td>미보유 어빌리티 포함</td></tr>
+      </table>
+      <h3>18.2 상태값</h3>
+      <div class="viz"><pre class="mermaid">
+stateDiagram-v2
+    [*] --> LOCKED
+    LOCKED --> OWNED: 획득·해금
+    OWNED --> EQUIPPED: 장착
+    EQUIPPED --> OWNED: 해제
+    OWNED --> PROMOTABLE: 조건 충족
+    PROMOTABLE --> OWNED: 승급 완료
+    EQUIPPED --> COOLDOWN: Active 사용
+    COOLDOWN --> EQUIPPED: 쿨타임 종료
+</pre><div class="viz-cap">도식 9. 어빌리티 상태 전이도</div></div>
+      <table>
+        <tr><th>상태</th><th>의미</th><th>진입 조건</th><th>해제 조건</th></tr>
+        <tr><td>LOCKED</td><td>미획득 또는 해금 전</td><td>보유 상태 없음 또는 조건 미달</td><td>획득/해금</td></tr>
+        <tr><td>OWNED</td><td>보유 중</td><td>어빌리티 획득</td><td>삭제/회수 정책이 있을 경우</td></tr>
+        <tr><td>EQUIPPED</td><td>장착 중</td><td>장착 성공</td><td>해제/교체</td></tr>
+        <tr><td>PROMOTABLE</td><td>승급 가능</td><td>레벨/태그/재료/골드 충족</td><td>승급 완료 또는 조건 변경</td></tr>
+        <tr><td>COOLDOWN</td><td>Active 재사용 대기</td><td>스킬 사용 성공</td><td>쿨타임 종료</td></tr>
+        <tr><td>PRESET_INVALID</td><td>프리셋 일부 조건 불일치</td><td>저장 후 보유/슬롯 상태 변경</td><td>프리셋 수정/삭제</td></tr>
+      </table>
+    </section>
+
+    <section id="exception">
+      <h2>19. 예외 처리</h2>
+      <table>
+        <tr><th>케이스</th><th>조건</th><th>처리</th><th>메시지/표시</th><th>로그</th></tr>
+        <tr><td>미보유 어빌리티 장착</td><td>Ability_Owned 없음</td><td>장착 차단</td><td>보유하지 않은 어빌리티입니다.</td><td>equip_fail_no_owned</td></tr>
+        <tr><td>전투 중 편성 변경</td><td>combat_state=true</td><td>장착/해제/프리셋 적용 차단</td><td>전투 중에는 어빌리티 편성을 변경할 수 없습니다.</td><td>equip_fail_in_combat</td></tr>
+        <tr><td>승급 재료 부족</td><td>required_item 미달</td><td>승급 버튼 비활성</td><td>승급 재료가 부족합니다.</td><td>promote_block_item</td></tr>
+        <tr><td>동일 태그 총합 레벨 부족</td><td>tag_total_level 미달</td><td>조건 행 강조</td><td>태그 총합 레벨이 부족합니다.</td><td>promote_block_tag_level</td></tr>
+        <tr><td>중복 승급 요청</td><td>처리 중 재요청</td><td>첫 요청만 처리</td><td>처리 중입니다.</td><td>promote_duplicate</td></tr>
+        <tr><td>프리셋 불러오기 실패</td><td>프리셋 내 어빌리티 미보유/슬롯 잠금</td><td>적용 차단 또는 수정 안내</td><td>현재 사용할 수 없는 어빌리티가 포함되어 있습니다.</td><td>preset_invalid</td></tr>
+        <tr><td>HUD 쿨타임 불일치</td><td>클라 쿨타임과 서버 결과 차이</td><td>서버값으로 보정</td><td>별도 메시지 없음</td><td>hud_cooldown_sync</td></tr>
+      </table>
+    </section>
+
+    <section id="qa">
+      <h2>20. 설계 의도 / 밸런스 / 운영 / 리스크</h2>
+      <table>
+        <tr><th>항목</th><th>의도</th><th>리스크</th><th>대응</th></tr>
+        <tr><td>태그 조합</td><td>동일 캐릭터로 여러 전투 역할을 실험하게 한다.</td><td>최적 조합만 고착될 수 있음</td><td>콘텐츠별 유리 태그와 보상 구조 분산</td></tr>
+        <tr><td>Active HUD</td><td>어빌리티 성장을 전투 조작감으로 체감하게 한다.</td><td>스킬 슬롯 과밀, 쿨타임 혼란</td><td>쿨타임 공유 문구와 슬롯 우선순위 제공</td></tr>
+        <tr><td>승급/각성</td><td>단기 레벨업 이후 장기 목표를 제공한다.</td><td>재료 병목으로 성장 정체</td><td>이벤트/던전/교환처로 보완</td></tr>
+        <tr><td>프리셋</td><td>빌드 실험 비용을 낮춘다.</td><td>전투 중 즉시 변경 악용</td><td>전투 중 변경 제한과 쿨타임 정책</td></tr>
+        <tr><td>거래/경제</td><td>필요 어빌리티 접근 경로를 제공한다.</td><td>특정 태그 가격 쏠림</td><td>드롭/이벤트 공급량 조정</td></tr>
+      </table>
+    </section>
+
+    <section id="next">
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true,theme:'dark',securityLevel:'loose',themeVariables:{background:'#0f1626',primaryColor:'#1d2436',primaryTextColor:'#e8ebf4',primaryBorderColor:'#2a3350',lineColor:'#5fb8ff',fontSize:'13px'}});</script>
+  <a href="index.html" style="position:fixed;bottom:18px;right:18px;z-index:99999;background:#1d2436;color:#e8ebf4;border:1px solid #d4b15f;padding:10px 16px;border-radius:10px;font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 3px 14px rgba(0,0,0,.45)">&larr; 포트폴리오 대시보드</a>
+</body>
+</html>
